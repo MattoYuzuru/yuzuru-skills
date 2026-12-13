@@ -1,0 +1,4 @@
+interface:
+  display_name: "Session Forensics"
+  short_description: "Inspect Antigravity, DSH, Codex, and Claude sessions"
+  default_prompt: "Use $session-forensics to inspect a local session across Antigravity, DSH, Codex, or Claude Code with prompts, thinking, tools, metrics, and subagents."

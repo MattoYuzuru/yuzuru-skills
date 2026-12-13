@@ -1,75 +1,35 @@
 ---
 name: search-workflow
-description: Find local files, code, and document content with bounded lexical or structural search. Use when locating workspace content; exclude public-web and remote-service search.
+description: Find local files, code, and documents with bounded lexical, structural, or archive search. Use when locating workspace content with ast-grep, rga, or multi-worktree roots; exclude web search and cross-harness session logs.
 ---
 
 # Search Workflow
 
-## Goal
-
-Find the smallest sufficient result set with the cheapest correct tool. Prefer a staged search over
-dumping matches: discover candidate files or nodes first, then inspect only the relevant slices.
-
-## Setup check
-
-Resolve this installed skill directory before running helpers. If tool availability has not been
-established in the current environment, run from the skill directory:
-
-```bash
-python3 scripts/search_setup.py check --profile core
-```
-
-If `complete` is true, continue without discussing setup. If tools are missing, keep working with
-the listed fallbacks and show only the relevant commands from `install_commands`. Never execute an
-installer unless the user explicitly authorizes that local write. Read `references/setup.md` only
-when installation, platform support, or tool-selection rationale matters.
+Find the smallest sufficient slice with the cheapest tool that adds real semantics. Discover candidate files first (`-l` / counts), then inspect bounded ranges (`-n -m 20 -C 2`).
 
 ## Routing
 
-| Intent | First choice | Read | Effect |
-|---|---|---|---|
-| File name or path inside a workspace | `rg --files` filtered by `rg` | none | read |
-| Literal, regex, annotation word, error text | `rg` | none | read |
-| Tracked Git content only | `git grep` or `git ls-files` | none | read |
-| Syntax shape, declarations, calls, safe rewrite candidates | `ast-grep` | `references/structural-search.md` | read |
-| Resolved definitions or references | Existing repository LSP/index, else `ast-grep` plus `rg` | `references/structural-search.md` | read |
-| JSON, YAML, XML, TOML, CSV structure | `jq` or Mike Farah `yq` | `references/documents-and-data.md` | read |
-| PDF, Office, ebook, SQLite, media metadata, nested archive | `rga` | `references/documents-and-data.md` | read |
-| Machine-wide indexed file search | `mdfind` on macOS; `plocate`/`locate` on Linux | none | read |
+| Intent | Tool | Read |
+|---|---|---|
+| Files, literals, regex, error strings | `rg` (`-F` by default) or `git grep` | none |
+| Syntax shape, declarations, calls, safe rewrites | `ast-grep` | `references/structural-search.md` |
+| Resolved definitions / callers | Host LSP/index, else `ast-grep` + `rg` | `references/structural-search.md` |
+| JSON, YAML, XML, TOML, CSV structure | `jq` or Mike Farah `yq` | `references/documents-and-data.md` |
+| PDF, Office, ebook, SQLite, archives, media metadata | `rga` | `references/documents-and-data.md` |
+| Machine-wide indexed file lookup | `mdfind` (macOS) / `plocate` (Linux) | none |
+| Past/active Antigravity, DSH, Codex, or Claude sessions | Use `session-forensics` (`agent-sessions`), **not** `rg` | none |
 
-Do not load both references unless the task spans both routes.
+Load only the selected reference. If tool availability is unknown, run from this skill directory:
 
-## Search funnel
+```bash
+python3 -B scripts/search_setup.py check --profile core
+```
 
-1. Constrain the root before searching. Preserve the user's scope and inspect repository ignore
-   rules before overriding them.
-2. Use literal mode (`-F`) unless regex semantics are required. Add file types or globs early.
-3. Discover candidates with file-only or count output: `rg -l`, `ast-grep
-   --files-with-matches`, or `rga -l`.
-4. If the candidate set is broad, refine the query instead of reading every match.
-5. Inspect bounded details with line numbers and small context, for example `rg -n -m 20 -C 2`.
-6. Summarize the result; include exact paths and lines needed for the task, not raw command output.
+If tools are missing, continue with native fallbacks (`rg`, `git grep`, `find`, Python) and show install commands only when helpful; never install packages without authorization. Read `references/setup.md` only when installation or platform support matters.
 
-## Core decisions
+## Core rules
 
-- Default to `rg`; switching tools must add semantics, format support, or a materially smaller
-  result. Do not switch merely for a speculative speed advantage.
-- Use `rg --files | rg PATTERN` instead of requiring `fd`; it avoids a dependency and keeps output
-  equivalent for agent workflows.
-- Use lexical search first when the user remembers only one word from an annotation or symbol.
-  Escalate to AST search only when syntactic role or arguments matter.
-- Treat `ast-grep` as syntax-aware, not symbol-resolving. Do not infer an exact call graph from a
-  textual or AST match.
-- Prefer tools already exposed by the environment, such as an LSP or code index, when they provide
-  stronger symbol semantics than a CLI fallback.
-- Fall back to `find`/`grep`, language runtimes, or direct file reads when a specialist is absent;
-  do not block a simple search on optional setup.
-
-## Guardrails
-
-- Keep searches read-only. A rewrite flag, index creation, OCR conversion, package installation, or
-  cache deletion is a write and requires scope-appropriate authorization.
-- Do not bypass ignore rules with `-uuu`, follow symlinks, or search outside the requested roots
-  without a concrete reason.
-- Avoid unbounded JSON/JSONL, full-file, and binary output. Cap results before returning them to the
-  model context.
+- Constrain the search root first. Exclude nested checkouts and sibling `git worktree` dirs from a parent-root search so you never mix revisions.
+- Default to `rg -F` (literal) with file-type/glob filters; switch to `ast-grep` only when syntax role matters, and treat `ast-grep` as syntax-aware (not a full call graph).
+- Keep searches read-only (rewrites, index builds, OCR, package installs are writes).
+- Do not bypass ignore rules (`-uuu`), follow symlinks, or dump unbounded JSON/JSONL/binary output into context.

@@ -4,7 +4,8 @@
     "Найди все вызовы этой функции в локальном репозитории",
     "Отыщи аннотацию: я помню только слово Transactional",
     "Search these PDFs and archives for the invoice number",
-    "Где в YAML-конфигах включён этот feature flag?"
+    "Где в YAML-конфигах включён этот feature flag?",
+    "Где в этом checkout защищён повтор команды после потери ответа, если я не знаю имён классов?"
   ],
   "should_not_trigger": [
     "Погугли свежие бенчмарки ripgrep",
@@ -13,10 +14,40 @@
     "Исправь тест в указанной строке файла"
   ],
   "capabilities": [
-    {"name": "check-environment", "effect": "read", "confirmation": "none"},
-    {"name": "search-files-and-text", "effect": "read", "confirmation": "none"},
-    {"name": "search-code-structure", "effect": "read", "confirmation": "none"},
-    {"name": "search-documents-and-data", "effect": "read", "confirmation": "none"},
-    {"name": "install-search-tools", "effect": "write", "confirmation": "explicit"}
+    {
+      "name": "check-environment",
+      "effect": "read",
+      "confirmation": "none"
+    },
+    {
+      "name": "search-files-and-text",
+      "effect": "read",
+      "confirmation": "none"
+    },
+    {
+      "name": "search-code-structure",
+      "effect": "read",
+      "confirmation": "none"
+    },
+    {
+      "name": "search-documents-and-data",
+      "effect": "read",
+      "confirmation": "none"
+    },
+    {
+      "name": "install-search-tools",
+      "effect": "write",
+      "confirmation": "explicit"
+    },
+    {
+      "name": "discover-local-retrieval",
+      "effect": "read",
+      "confirmation": "none"
+    },
+    {
+      "name": "search-semantic-evidence",
+      "effect": "read",
+      "confirmation": "none"
+    }
   ]
 }

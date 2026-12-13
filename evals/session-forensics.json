@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "should_trigger": [
+    "Inspect the latest DSH session about VPN setup including thinking, tool calls, metrics, and all subagents",
+    "Посмотри последнюю сессию в Codex и забери оттуда промпты, ошибки, логи и результаты сабагентов"
+  ],
+  "should_not_trigger": [
+    "Search this Git repository for references to UserService",
+    "Read the official documentation for Python sqlite3"
+  ],
+  "capabilities": [
+    {"name": "session-doctor", "effect": "read", "confirmation": "none"},
+    {"name": "session-list", "effect": "read", "confirmation": "none"},
+    {"name": "session-inspect", "effect": "read", "confirmation": "none"},
+    {"name": "session-trace", "effect": "read", "confirmation": "none"},
+    {"name": "session-dump", "effect": "write", "confirmation": "explicit"}
+  ]
+}
