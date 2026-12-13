@@ -1,4 +1,4 @@
 interface:
   display_name: "Central University LMS"
-  short_description: "Inspect and export LMS homework safely"
-  default_prompt: "Use $central-university-lms to inspect or export my current LMS homework."
+  short_description: "Inspect and update Central University LMS tasks"
+  default_prompt: "Use $central-university-lms to check my LMS deadlines, tasks, or grades."

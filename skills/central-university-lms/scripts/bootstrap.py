@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Create or reuse the isolated Python environment used by this skill."""
+"""Create or reuse an optional Playwright venv for interactive LMS login and DOM diagnostics.
+
+Standard LMS API commands run directly with Python >= 3.10 stdlib and do not require this venv.
+"""
 
 from __future__ import annotations
 
@@ -25,11 +28,20 @@ def pinned_version(package: str) -> str:
 PLAYWRIGHT_VERSION = pinned_version("playwright")
 
 
-def default_venv() -> Path:
+def _cache_root() -> Path:
     cache_home = os.environ.get("XDG_CACHE_HOME")
     if not cache_home:
         cache_home = os.environ.get("LOCALAPPDATA") if os.name == "nt" else str(Path.home() / ".cache")
-    return Path(cache_home) / "yuzuru-codex-skills" / "central-university-lms" / "venv"
+    return Path(cache_home).expanduser()
+
+
+def default_venv() -> Path:
+    root = _cache_root()
+    primary = root / "central-university-lms" / "venv"
+    if primary.exists():
+        return primary
+    legacy = root / "yuzuru-codex-skills" / "central-university-lms" / "venv"
+    return legacy if legacy.exists() else primary
 
 
 def venv_python(venv: Path) -> Path:
@@ -42,7 +54,7 @@ def run(command: list[str]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Create or reuse a venv, install Playwright, and install Chromium."
+        description="Create or reuse an optional Playwright venv for interactive login and DOM fallback."
     )
     parser.add_argument(
         "--venv",
@@ -89,7 +101,7 @@ def main() -> int:
 
     print("Ensuring Chromium is installed", file=sys.stderr)
     run([str(python), "-m", "playwright", "install", "chromium"])
-    print(json.dumps({"venv": str(args.venv), "python": str(python), "created": created}))
+    print(json.dumps({"venv": str(args.venv), "python": str(python), "created": created}, separators=(",", ":")))
     return 0
 
 

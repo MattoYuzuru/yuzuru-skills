@@ -1,113 +1,107 @@
 ---
 name: central-university-lms
-description: Central University LMS workflow for headless course and homework inspection, exporting unfinished assignments, validating solution-link manifests, and safely discovering authenticated write requests. Use when the user asks to inspect or synchronize their courses, tasks, conditions, solutions, comments, statuses, or deadlines at my.centraluniversity.ru.
+description: Inspect, export, and update Central University LMS courses, tasks, grades, schedules, attendance, and review queues at my.centraluniversity.ru. Use when working with the user's authenticated LMS account; exclude public university web pages and generic LMS design.
 ---
 
 # Central University LMS
 
 ## Overview
 
-Inspect the user's LMS through its structured API and export bounded homework manifests for
-autonomous work. Prepare solution links locally and observe one user-performed submission to learn
-the private write contract safely. The helper does not yet replay write requests.
+Operate the user's LMS via a zero-dependency Python 3.10+ stdlib HTTPS client in `scripts/lms.py`
+with compact JSON output by default (`--pretty` for indented output). Resolve the installed skill
+directory first and run commands from it.
 
-Resolve the installed skill directory and run commands from it. API commands are headless by
-default; pass `--headed` only for diagnostics.
+Playwright is optional and required only for interactive `login` or DOM/traffic fallbacks.
 
 ## Routing
 
 | Intent | Read | Run | Effect |
 |---|---|---|---|
-| Set up or repair runtime/auth | `references/environment.md` | `bootstrap.py`, `lms.py login` | local setup |
-| Check saved session | `references/environment.md` | `lms.py session-check` | read |
-| List courses or course structure | — | `list-courses`, `course-overview`, `course-progress` | read |
-| Inspect deadlines or one task | — | `deadlines`, `task-details`, `api-health` | read |
-| Export unfinished homework | `references/submissions.md` | `export-pending` | read / local write |
-| Validate completed solution links | `references/submissions.md` | `validate-submissions` | local read |
-| Discover a real submission request | `references/discovery.md` | `observe-action` | user-performed write |
-| Diagnose a frontend/API change | `references/discovery.md` | `discover-api`, DOM fallbacks | read |
+| Set up auth, CDP sync, or TLS CA | `references/environment.md` | `session-check`, `sync-session`, `login` | read / local setup |
+| Courses, tasks, deadlines, grades, schedule, attendance | `references/discovery.md` | `list-courses`, `my-tasks`, `deadlines`, `performance`, `timetable`, `attendance`, `me` | read |
+| Inspect one task or download attachments | `references/discovery.md` | `task-details`, `download-attachment`, `course-overview`, `course-progress` | read / local write |
+| Inspect reviewer queue or managed courses | `references/discovery.md` | `managed-courses`, `review-queue` | read |
+| Export pending work or validate manifest | `references/submissions.md` | `export-pending`, `validate-submissions` | read / local write |
+| Start/submit HW, prolong deadline, comment, grade/reject | `references/submissions.md` | `start-task`, `submit-solution`, `submit-manifest`, `prolong-deadline`, `cancel-prolong`, `add-comment`, `edit-comment`, `evaluate-task`, `reject-task` | write |
+| Delete a task comment | `references/submissions.md` | `delete-comment` | destructive |
+| Diagnose API or DOM changes | `references/discovery.md` | `api-health`, `discover-api`, `observe-action`, `snapshot`, `deadlines-dom` | read / diagnostic |
 
-Read only the selected reference.
+Read only the selected row's reference.
 
-## Setup
+## Authentication
 
-Create or reuse the isolated runtime:
+All API reads, downloads, and writes run directly with `python3` using a local `storage-state.json`
+outside any repository, or an opt-in loopback Chrome DevTools session (`--cdp-url` or
+`CENTRAL_UNIVERSITY_LMS_CDP_URL`):
 
 ```bash
-# macOS/Linux
+python3 scripts/lms.py session-check
+# Import cookies from an already logged-in local Chrome DevTools session:
+python3 scripts/lms.py sync-session --cdp-url http://127.0.0.1:<port>
+# Or bootstrap optional Playwright once for headed browser login:
 python3 scripts/bootstrap.py
-# Windows
-py -3 scripts/bootstrap.py
+<venv-python> scripts/lms.py login
 ```
 
-Use the returned Python executable for `lms.py`. If no valid storage state exists, let the user
-authenticate in the headed browser:
-
-```bash
-<python> scripts/lms.py login
-<python> scripts/lms.py session-check
-```
-
-Never establish or refresh a session headlessly. If a command returns `reauth_required`, run
-`login`; do not bypass SSO, CAPTCHA, 2FA, or access controls.
+Never establish or refresh a session headlessly or bypass SSO, 2FA, or CAPTCHA. On `reauth_required`,
+ask the user to re-authenticate via `login` or refresh their browser session and run `sync-session`.
 
 ## Read Workflow
 
 ```bash
-<python> scripts/lms.py list-courses
-<python> scripts/lms.py course-overview <course_id>
-<python> scripts/lms.py course-progress <course_id>
-<python> scripts/lms.py deadlines --limit 20
-<python> scripts/lms.py task-details <longread_id>
-<python> scripts/lms.py api-health <course_id> <longread_id>
+python3 scripts/lms.py me
+python3 scripts/lms.py list-courses --state published
+python3 scripts/lms.py my-tasks --pending --limit 30
+python3 scripts/lms.py deadlines --pending --limit 20
+python3 scripts/lms.py performance
+python3 scripts/lms.py course-progress <course_id> --tasks
+python3 scripts/lms.py task-details --task-id <task_id>
+python3 scripts/lms.py download-attachment --task-id <task_id> --scope exercise --output ./attachments
+python3 scripts/lms.py timetable
+python3 scripts/lms.py attendance
+python3 scripts/lms.py review-queue --url 'https://my.centraluniversity.ru/learn/tasks/students-tasks?pageNumber=0&pageSize=10'
 ```
 
-Use `--exercise-id <id>` for a longread containing multiple assigned tasks. Prefer these API
-commands over DOM scraping.
+`task-details` accepts either `--task-id <id>` or `<longread_id> [--exercise-id <id>]`.
+`review-queue` derives `reviewer` from `/api/micro-lms/students/me` and ignores any `reviewer`
+query parameter in pasted URLs.
 
-## Homework Synchronization
+## Homework Sync And Write Workflow
 
-Export unfinished work to stdout or a private `0600` JSON file:
+Export unfinished homework (`backlog`, `inProgress`, `reworking`) to a private `0600` JSON file:
 
 ```bash
-<python> scripts/lms.py export-pending --output pending-homework.json
+python3 scripts/lms.py export-pending --output pending-homework.json
+python3 scripts/lms.py validate-submissions completed-homework.json
 ```
 
-After work is completed, create the submission manifest described in
-`references/submissions.md`, then validate it without touching LMS:
+Preview every mutation first with `--dry-run` (runs preflight GET without changing LMS state),
+then execute once after explicit user authorization with `--confirm-write` (or
+`--confirm-destructive` for `delete-comment`):
 
 ```bash
-<python> scripts/lms.py validate-submissions completed-homework.json
+python3 scripts/lms.py submit-solution <task_id> --url 'https://...' --dry-run
+python3 scripts/lms.py submit-solution <task_id> --url 'https://...' --confirm-write
+python3 scripts/lms.py submit-manifest completed-homework.json --dry-run
+python3 scripts/lms.py submit-manifest completed-homework.json --confirm-write
+python3 scripts/lms.py add-comment <task_id> --text "Ready for review" --confirm-write
+python3 scripts/lms.py prolong-deadline <task_id> --days 2 --confirm-write
+python3 scripts/lms.py evaluate-task <task_id> --score 10 --confirm-write
+python3 scripts/lms.py reject-task <task_id> --score 4 --deadline '2026-12-20T20:59:00+00:00' --confirm-write
+python3 scripts/lms.py delete-comment <comment_id> --task-id <task_id> --confirm-destructive
 ```
 
-`submit-manifest` remains intentionally unavailable until the actual endpoint, request body, and
-post-write verification GET are captured and fixture-tested. Never invent or guess this private API.
+All mutations run once with no automatic retry and perform a post-write GET verification.
 
 ## Guardrails
 
-- Access only the user's own account with consent.
-- Keep storage state, exported homework, observations, and solution manifests outside the repo.
-- Never print profile endpoints, cookies, authorization/CSRF values, or raw task responses.
-- Treat manual submission during `observe-action` as an external write. Require authorization for
-  one exact task and solution URL, then pass `--confirm-write-observation`.
-- Never click UI controls automatically during discovery and never replay an observed write.
-- Do not automatically retry POST, PUT, PATCH, or DELETE. After an ambiguous result, read task state.
-- A future batch write may use one approval for an exact finite manifest; never expand that batch.
-
-## DOM Fallback
-
-Only after an API endpoint fails:
-
-```bash
-<python> scripts/lms.py discover-api --seconds 20
-<python> scripts/lms.py snapshot
-<python> scripts/lms.py deadlines-dom --limit 20
-```
-
-Mark DOM-derived results as inferred.
+- Access only the user's own authenticated LMS account with consent.
+- Keep storage state, pending exports, observations, and manifests outside repositories (`0600`).
+- Never print cookies, auth headers, or student PII (`/api/student-hub/students/me`, email, INN, SNILS, phone).
+- Restrict API calls strictly to `https://my.centraluniversity.ru/api/` with cross-origin redirects blocked; download/upload presigned object-storage URLs without sending LMS cookies.
+- Never execute writes without `--dry-run` preview and explicit user authorization (`--confirm-write` / `--confirm-destructive`). After an ambiguous timeout/5xx, read task state rather than retrying.
 
 ## Output
 
-Return compact course/task names, deadlines, status, direct task URLs, condition links, solution
-state, and relevant comments. Preserve the API's ISO 8601 deadlines. Report `truncated` and limits
-instead of silently returning unbounded collections.
+Report compact course/task titles, ISO 8601 deadlines, status, scores, direct task URLs, attachment
+filenames, and `truncated` / `totalCount` / `verified` flags. Mark DOM fallback results as inferred.

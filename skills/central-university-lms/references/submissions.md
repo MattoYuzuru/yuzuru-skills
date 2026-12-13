@@ -1,20 +1,12 @@
-# Homework Manifest Contract
+# Homework Manifests And Verified Writes
 
-Read this reference for export, local solution preparation, or future submission work.
+Read this reference when exporting pending homework, submitting solutions, commenting, using late days, or grading/rejecting student tasks.
 
-## Pending Export
+## Pending Export (`export-pending`)
 
-`export-pending` emits schema version 1 with bounded `items[]`. Each item includes stable LMS task,
-exercise, and longread identifiers; course/theme labels; task and condition links; deadline; current
-state; solution type; and a state snapshot. Treat the file as private student data.
+Queries `/api/micro-lms/tasks/student` for `backlog`, `inProgress`, and `reworking` tasks (active courses by default; pass `--include-archived` for archived courses), enriches each with `/api/micro-lms/tasks/{id}`, and emits schema version `1` containing `taskId`, `exerciseId`, `longreadId`, `course`, `theme`, `title`, `type`, `taskUrl`, `condition` (`text`, `links`, `attachments`), `deadline`, `currentState`, `isLateDaysEnabled`, `lateDays`, `solution`, and `snapshot`.
 
-The unfinished-state filter excludes tasks with submission/evaluation timestamps and known terminal
-states. Review the exported list before treating it as authoritative because the private LMS can add
-new state names.
-
-## Completed Solutions
-
-Prepare a separate file:
+## Completed Submission Manifest (`validate-submissions` / `submit-manifest`)
 
 ```json
 {
@@ -22,27 +14,33 @@ Prepare a separate file:
   "submissions": [
     {
       "taskId": "<task-id-from-export>",
-      "solutionUrl": "https://example.com/completed-solution",
-      "expectedState": "<state-from-export>"
+      "solutionUrl": "https://github.com/user/repo",
+      "files": ["/optional/local/archive.zip"],
+      "expectedState": "inProgress",
+      "startIfBacklog": false
     }
   ]
 }
 ```
 
-`solutionUrl` must be HTTPS and contain no embedded credentials. `taskId` must be unique. The
-validator accepts at most 200 entries and performs no LMS requests.
+- `taskId` must be unique; capped at 200 entries.
+- `solutionUrl` must be `https://` with no embedded credentials (optional only if `files` or `attachments` is non-empty).
+- `validate-submissions` checks schema and local files offline without calling LMS.
 
-## Write Enablement Gate
+## Verified Write Contracts
 
-Before implementing `submit-link` or `submit-manifest`:
+Every write command enforces `--dry-run` (preflight GET + plan preview) or `--confirm-write` (`--confirm-destructive` for `delete-comment`), executes once without retry, and runs a post-write GET check:
 
-1. Obtain authorization for one exact task and solution URL.
-2. Run headed `observe-action --confirm-write-observation` while the user submits it manually.
-3. Store only the sanitized observation; never store cookies, CSRF values, or the solution URL body.
-4. Add a sanitized request/response fixture and a mocked transport test.
-5. Implement a task-state preflight, explicit finite-manifest confirmation, single write attempt,
-   and post-write GET verification.
-6. On timeout or 5xx, re-read the task before deciding whether a retry is safe.
+| Command | Method & Endpoint | Payload Shape |
+|---|---|---|
+| `start-task` | `PUT /api/micro-lms/tasks/{id}/start` | `{}` |
+| `submit-solution` / `submit-manifest` | `GET /content/upload-link` -> presigned `PUT` -> `PUT /tasks/{id}/submit` | `{"solutionUrl": "...", "attachments": [...]}` |
+| `prolong-deadline` | `PUT /api/micro-lms/tasks/{id}/late-days-prolong` | `{"lateDays": <int>}` |
+| `cancel-prolong` | `PUT /api/micro-lms/tasks/{id}/late-days-cancel` | `{}` |
+| `add-comment` | `POST /api/micro-lms/tasks/{id}/comments` | `{"content": "...", "path": null, "attachments": [...]}` |
+| `edit-comment` | `PUT /api/micro-lms/comments/{commentId}` | `{"content": "..."}` |
+| `delete-comment` | `DELETE /api/micro-lms/comments/{commentId}` | — (`destructive`) |
+| `evaluate-task` | `PUT /api/micro-lms/tasks/{id}/evaluate` | `{"score": <num>, "scoreSkillLevel": null, "extraScore": null}` |
+| `reject-task` | `PUT /api/micro-lms/tasks/{id}/reject` | `{"deadline": "<ISO-8601>", "score": <num>, "scoreSkillLevel": null}` |
 
-Keep comments, attachments, draft saving, and lesson completion as separate capabilities with their
-own observed contracts and effects.
+File upload flow (`--file`): `GET /api/micro-lms/content/upload-link?directory=tasks/{id}/solutions&filename=...&contentType=...` returns `{url, filename, version}`; upload bytes to the presigned `url` without LMS cookies using `Content-Type`, `Content-Disposition`, and `x-amz-meta-version`.

@@ -1,69 +1,41 @@
-# Central University LMS Discovery Notes
+# Central University LMS API And Discovery
 
-Use this reference before changing `scripts/lms.py`.
+Read this reference before adding endpoints or diagnosing LMS frontend/API changes.
 
-## Goal
+## Verified Read Endpoints
 
-Maintain a safe mixed-effect integration for the user's own account: structured reads and exports
-now, followed by verified solution-link submissions after the private write contract is observed.
-
-## Preferred Order
-
-1. Use the documented JSON API endpoints below (`api_request` in `lms.py`).
-2. Re-run `discover-api` to find new read endpoints if the LMS frontend changes and a documented endpoint starts 404ing.
-3. Use DOM extraction (`snapshot`, `deadlines-dom`) only when no endpoint covers the need.
-
-## Known API Endpoints
-
-All are plain JSON GETs against `https://my.centraluniversity.ru`, authenticated via the saved storage state (no extra headers needed). Discovered 2026-07-14 while navigating the real UI.
+All endpoints run over HTTPS against `https://my.centraluniversity.ru` with saved session cookies and strict redirect blocking.
 
 | Endpoint | Purpose | Notes |
 |---|---|---|
-| `GET /api/micro-lms/courses/student?limit=&offset=&state=` | List the student's courses | `state=published` for current courses; response has `items[]` (`id`, `name`, `category`, `subjectId`, `settings.syllabusUrl`, `settings.timeChannelUrl`) and `paging.totalCount` |
-| `GET /api/micro-lms/courses/{id}` | Course header (name/state/settings) | Subset of `overview` |
-| `GET /api/micro-lms/courses/{id}/overview` | Full course structure | `themes[]` (stages, e.g. "Неделя 1: ...") → `longreads[]` (materials/lab blocks, has `type`, e.g. `common`) → `exercises[]` (homework: `name`, `maxScore`, `activity.name`, `activity.weight`, `deadline`) |
-| `GET /api/micro-lms/courses/{id}/student/progress` | Score summary | `{earnedScore, leftToEarnScore, maxScore}` |
-| `GET /api/micro-lms/deadlines?limit=&courseId=` | Was expected to aggregate deadlines | Returned `[]` in testing even with real courseIds/no filter — do not rely on it; use `course-overview` walk instead (see `deadlines_api` in `lms.py`) |
-| `GET /api/micro-lms/longreads/{id}/materials?limit=100&offset=0` | Material and assigned task IDs for a longread | Use this to resolve `taskId`; do not scrape the theme accordion. |
-| `GET /api/micro-lms/tasks/{id}` | Task description, state, solution, scores, and metadata | Contains student PII too; filter the response before reporting it. |
-| `GET /api/micro-lms/tasks/{id}/events` | Task status history | Filter event payloads: `taskCreated` embeds student details. |
-| `GET /api/micro-lms/tasks/{id}/comments` | Comments and their attachments | Filter before reporting; write behavior is not wired. |
-| `GET /api/student-hub/students/me` | Full student profile | Contains real PII (full name, INN, SNILS, phone, email) — never print, log, or write this response to the repo |
+| `GET /api/micro-lms/students/me` | Authenticated student/reviewer id, study level, `lateDaysBalance` | Omit `lastName`/`firstName`/`universityEmail`/`timeAccount` from outputs |
+| `GET /api/micro-lms/courses/student?limit=&offset=&state=` | Student courses (`published`, `archived`) | Returns `items[]` and `paging.totalCount` |
+| `GET /api/micro-lms/courses/{id}/overview` | Themes -> longreads -> exercises | Stripped to compact structure by default (`--raw` for full JSON) |
+| `GET /api/micro-lms/courses/{id}/exercises` | Flat course exercise list with theme/longread ids | Fast alternative to walking themes |
+| `GET /api/micro-lms/courses/{id}/student/progress` | Earned, remaining, and max course score | Combined with activities performance in `course-progress` |
+| `GET /api/micro-lms/courses/{id}/activities-performance` | Activity weights, averages, totals, blocker flags | Used by `course-progress` and `performance` |
+| `GET /api/micro-lms/courses/{id}/student-performance` | Per-task scores, normalized scores, blockers | Use `performance --course-id <id>` |
+| `GET /api/micro-lms/performance/student?isArchived=` | Transcript ("Ведомости") across semesters/courses | Includes `semesterNumber`, `total`, `blockerScore`, blocker flags |
+| `GET /api/micro-lms/tasks/student` | All student tasks across courses | Supports repeatable `state`, `sortProperty=deadline`, `sortDirection=1`; includes `course.isArchived` |
+| `GET /api/micro-lms/longreads/{id}/materials?limit=10000` | Material and `taskId` mapping inside a longread | Used when resolving from a longread URL |
+| `GET /api/micro-lms/tasks/{id}` | Full task, `exercise.attachments`, `solution`, scores | Redact embedded `student` PII before reporting |
+| `GET /api/micro-lms/tasks/{id}/events` | Task status/deadline/score history | Omit student PII in `taskCreated` payloads |
+| `GET /api/micro-lms/tasks/{id}/comments` | Task comments and attachments | Author lives in `sender.name`; omit `sender.email`/`id` |
+| `GET /api/micro-lms/content/download-link?filename=&version=` | Presigned download URL for exercise/solution/comment attachments | Fetch presigned target without LMS cookies |
+| `GET /api/micro-lms/students/me/timetables` | Course timetable (`Мои пары`) | Event types, schedule, format, location, hosts |
+| `GET /api/micro-lms/attendance/learn/courses?isArchived=` | Attendance summary (`Посещаемость`); `/{courseId}` for one course | — |
+| `GET /api/micro-lms/courses?offset=&limit=&state=` | Managed/taught courses (`draft`, `published`) | Also `/api/micro-lms/courses/slim` |
+| `GET /api/micro-lms/tasks?offset=&limit=&reviewer=&...` | Reviewer grading queue | UI URLs use **0-based** `pageNumber=0`; derive `reviewer` from `/students/me` |
+| `GET /api/notification-hub/notifications/in-app/stats` | Unread notification category flags | Optional summary in `me` |
 
-Not found yet: a "ведомость"/transcript/grades-across-courses endpoint. `course-progress` only gives one course's score. If asked for a full transcript, say this isn't wired up yet rather than guessing from DOM.
+Do not print or log `GET /api/student-hub/students/me` (contains INN, SNILS, phone, personal data).
 
-## Auth
+## Task States
 
-Do not store username or password. Save only browser storage state outside the repository:
+Observed student task states in `my.centraluniversity.ru`:
+- Pending action: `backlog`, `inProgress`, `reworking` (returned for revision — stays unfinished even when prior `submitAt`/`evaluateAt` exist).
+- Completed/non-pending: `submitted`, `review`, `evaluated`, `failed`, `completed`, `graded`, `passed`.
 
-```text
-~/.config/yuzuru-codex-skills/central-university-lms/storage-state.json
-```
+## DOM Fallback
 
-This file contains private session material and must never be committed.
-
-Storage state expires (observed after ~3 weeks). If any command redirects to `id.centraluniversity.ru`, re-run `login`.
-
-## Environment Gotchas
-
-- **Headless triggers Yandex SmartCaptcha at login.** Run `login` headed on the user's own machine. API-only commands with an already-valid storage state were verified with `--headless`; do not use headless mode to establish or refresh a session.
-- **Corporate TLS-inspection proxy breaks `context.request.get()`.** Chromium page navigation trusts the OS keychain fine, but Playwright's Node-based request client does not, and raises "self-signed certificate in certificate chain" on every `api_request`/`api-get` call. Fix: export `NODE_EXTRA_CA_CERTS` pointing at a PEM containing the corporate root CA (see SKILL.md Setup step 2) before running any API-backed command. Do not "fix" this by disabling TLS verification (e.g. `ignore_https_errors=True`) in the script — that's a real security downgrade for a config problem that has a proper fix.
-
-## Extraction Hints (DOM fallback only)
-
-- anchors with non-empty text and `href`;
-- visible cards, articles, list items, and table rows;
-- text fragments containing deadline words: `дедлайн`, `до`, `сдать`, `домаш`, `задание`, `assignment`, `deadline`;
-- dates in Russian numeric formats: `DD.MM`, `DD.MM.YYYY`, `DD Month`, `YYYY-MM-DD`.
-
-Keep uncertain results marked as inferred.
-
-## Write Actions
-
-No write endpoint is trusted yet. Use `observe-action --confirm-write-observation` only after the
-user authorizes one exact manual UI action. It records the exact-origin API method/path, response
-status, header names, and redacted body shape; it does not click or replay anything.
-
-Do not add a generic POST escape hatch. Enable each write as a dedicated command only after adding
-sanitized fixtures, preflight checks, explicit confirmation, a single-attempt mutation, and a
-post-write read verification. See `references/submissions.md` for the solution-link gate.
+Only use Playwright commands (`discover-api`, `observe-action`, `snapshot`, `deadlines-dom`) after an API route returns unexpected errors or 404s. Mark DOM-extracted data as inferred.

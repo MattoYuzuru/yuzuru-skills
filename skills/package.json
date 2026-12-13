@@ -3,6 +3,10 @@
   "version": "0.1.1",
   "private": true,
   "description": "Portable standalone Yuzuru skills mounted as a DeepSeek Harness bundle.",
+  "exports": {
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
