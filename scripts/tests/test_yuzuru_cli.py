@@ -68,8 +68,8 @@ class YuzuruCliTests(unittest.TestCase):
 
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("KIND   NAME", result.stdout)
-            self.assertIn("Inspect and export LMS homework safely", result.stdout)
-            self.assertNotIn("exporting unfinished assignments", result.stdout)
+            self.assertIn("Inspect and update Central University LMS tasks", result.stdout)
+            self.assertNotIn("my.centraluniversity.ru", result.stdout)
             skill_lines = [line for line in result.stdout.splitlines() if line.startswith("skill")]
             self.assertTrue(skill_lines)
             self.assertLessEqual(max(map(len, skill_lines)), 128)
@@ -169,7 +169,7 @@ class YuzuruCliTests(unittest.TestCase):
                 environment,
                 "plugin",
                 "install",
-                "sde-agent",
+                "harness-engineering",
                 "--agent",
                 "claude",
                 "--dry-run",
@@ -211,7 +211,7 @@ class YuzuruCliTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             environment = self.environment(Path(directory))
             result = self.run_cli(
-                environment, "plugin", "disable", "sde-agent", "--agent", "codex", "--dry-run"
+                environment, "plugin", "disable", "harness-engineering", "--agent", "codex", "--dry-run"
             )
             self.assertEqual(result.returncode, 2)
             payload = json.loads(result.stdout)

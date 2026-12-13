@@ -1,7 +1,7 @@
 # Yuzuru Engineering Extensions
 
-Yuzuru is a cross-agent extension monorepo for Codex, Claude Code, and DeepSeek Harness. It ships portable standalone
-Agent Skills, twelve independently installable plugins, thin vendor adapters, deterministic
+Yuzuru is a cross-agent extension monorepo for Codex, Claude Code, DeepSeek Harness, and Antigravity. It ships portable standalone
+Agent Skills, three compact hook-backed plugins, thin vendor adapters, deterministic
 helpers, repository marketplaces, schemas, hooks, eval contracts, and a safe local CLI.
 
 Canonical behavior lives in each skill package. Claude agents and hooks, Codex UI metadata, dual
@@ -18,11 +18,11 @@ yuzuru list
 yuzuru skill install search-workflow
 yuzuru marketplace add --agent codex
 yuzuru marketplace add --agent claude
-yuzuru plugin install sde-agent --agent codex
-yuzuru plugin install sde-agent --agent claude
+yuzuru plugin install harness-engineering --agent codex
+yuzuru plugin install harness-engineering --agent claude
 
 # DeepSeek Harness uses its native profile manager; see the distribution guide.
-pnpm dsh plugin --profile web add "$PWD/skills" "$PWD/plugins/sde-agent"
+pnpm dsh plugin --profile web add "$PWD/skills" "$PWD/plugins/harness-engineering"
 ```
 
 `install.sh` links `yuzuru` into `${YUZURU_BIN_DIR:-~/.local/bin}`. It does not
@@ -38,7 +38,7 @@ manager, which owns installed and enabled state.
 yuzuru list --kind skill
 yuzuru list --kind plugin
 yuzuru plugin list --agent claude
-yuzuru plugin inspect architecture-agent
+yuzuru plugin inspect harness-engineering
 yuzuru skill validate all --strict
 yuzuru plugin validate all --strict
 yuzuru validate --strict
@@ -46,8 +46,8 @@ yuzuru validate --strict
 yuzuru update
 yuzuru marketplace update --agent codex
 yuzuru marketplace update --agent claude
-yuzuru plugin disable sde-agent --agent claude
-yuzuru plugin uninstall sde-agent --agent claude
+yuzuru plugin disable harness-engineering --agent claude
+yuzuru plugin uninstall harness-engineering --agent claude
 yuzuru doctor
 yuzuru doctor --repair
 ```
@@ -63,41 +63,26 @@ rebase, re-enable plugins, or overwrite unmanaged installations.
 
 | Plugin | Purpose |
 |---|---|
-| `discovery-agent` | Evidence-based opportunity discovery, competitors, regional fit, feasibility, and risks. |
-| `product-agent` | Proportional PRDs, user behavior, evolvable MVP boundaries, acceptance, and traceability. |
-| `architecture-agent` | HLD/LLD, contracts, capacity, security boundaries, failure semantics, and migrations. |
-| `devops-agent` | Repository-adaptive CI/CD, delivery, infrastructure, rollback, observability, and operations. |
-| `harness-agent` | Agent readiness, documentation navigation, capability inventory, and code-intelligence decisions. |
-| `agent-orchestration` | Adaptive delegation of large tasks with dependency, resource, budget, and evidence checks. |
-| `sde-agent` | Focused implementation, debugging, testing, self-review, migrations, and completion evidence. |
-| `frontend-agent` | UX direction, distinctive design, frontend architecture, implementation, accessibility, and visuals. |
-| `sre-agent` | Independent behavioral, reliability, performance, security, E2E, and release verification. |
-| `cleaner-agent` | Conservative documentation, code, and artifact hygiene with deletion evidence. |
-| `time-messenger` | TiMe API v4 reads and explicitly authorized writes through a semantic MCP server. |
-| `telegram` | Telegram user-account workflows through a pinned, packaged TDLib MCP server. |
+| `harness-engineering` | Repository harness readiness, mechanical fitness checks, zero-downtime migrations, WCAG/CDP UI verification, and blocking `PreToolUse` pollution guard. |
+| `verify-and-ops` | Clean-context adversarial verification, classic + agentic security review, CI/deploy safety, and `PreToolUse` Bash destructive/load-target guards. |
+| `agentic-systems` | Bounded MCP/CLI tool surfaces, atomic disk-backed long-horizon state, executable trajectory evals, and conflict-free parallel delegation contracts. |
 
-Each package under `plugins/<id>/` has one logical identity, thin host manifests and a DSH bundle, a primary orchestration
-skill, supporting skills and Claude specialist adapters only where justified, scripts or hooks,
-README, and eval contract. No package relies on symlinks outside its directory.
+Each package under `plugins/<id>/` has one logical identity, thin host manifests and a DSH bundle, a primary skill plus focused supporting skills, hooks or scripts where deterministic enforcement adds value, README, and eval contract. No package relies on symlinks outside its directory.
 
 ## Standalone skill catalog
 
 | Skill | Purpose |
 |---|---|
-| `central-university-lms` | Headless LMS inspection and safe homework/status workflows. |
-| `fetch-public-docs` | Retrieve blocked public documentation through a configured allowlisted bridge. |
-| `github-workflow` | GitHub repositories, issues, pull requests, Projects, Actions, and local Git. |
+| `central-university-lms` | Headless LMS inspection and safe homework/status/review workflows. |
+| `github-workflow` | GitHub repositories, issues, pull requests, Projects, and Actions via `git`, `github` MCP, or `gh` CLI. |
 | `gitlab-workflow` | GitLab repositories, merge requests, discussions, pipelines, and fork delivery. |
 | `google-ai-search` | Token-efficient public research with Google Search grounding. |
-| `google-sheets-workflow` | Google Sheets/Drive reads, controlled writes, formulas, and structure. |
-| `jira-workflow` | Jira issue discovery, creation, linking, quality checks, and transitions. |
-| `meeting-artifacts-workflow` | Find evidence, decisions, and follow-ups in meeting artifacts through a compatible connector. |
-| `russian-editorial-style` | Evidence-aware Russian editing across technical, long-form, business, and short-form genres. |
+| `local-model-discovery` | Discover, inspect, and verify specialist local inference models with hardware/memory fit checks and Hugging Face artifact inspection. |
+| `russian-editorial-style` | Evidence-aware Russian editing with deterministic invariant checking. |
 | `scientific-evidence` | Keyless paper search, version/notice checks, and bounded scientific section/table retrieval. |
-| `search-workflow` | Fast routing across local source, files, structured data, documents, and archives. |
-| `messenger-workflow` | Read, search, summarize, and safely update a user-configured messenger. |
-| `write-kotlin` | Repository-adaptive Kotlin implementation and refactoring. |
-| `workstation-dev` | Local Docker/toolchain diagnosis, coordinated checks and fresh test evidence. |
+| `search-workflow` | Fast routing across local source, `ast-grep`, `jq`/`yq`, `rga`, and multi-worktree roots. |
+| `session-forensics` | Read-only cross-harness session inspection across Antigravity, DSH, Codex, and Claude Code (prompts, thinking, tools, metrics, recursive subagents). |
+| `workstation-dev` | Local Docker/toolchain diagnosis, coordinated checks, and fresh test evidence. |
 
 Existing skill paths are unchanged. Managed stale links caused by moving the clone can be diagnosed
 and repaired with `yuzuru doctor --repair`; unmanaged files and symlinks are never replaced.

@@ -1,0 +1,11 @@
+{
+  "name": "yuzuru-agentic-systems",
+  "version": "0.2.0",
+  "private": true,
+  "description": "DeepSeek Harness bundle for the Yuzuru agentic-systems plugin skills.",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

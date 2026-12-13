@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 class HookRuntimeTests(unittest.TestCase):
     def test_installed_copies_match_canonical_runtime(self):
         source = (ROOT / "scripts/hook_shell.py").read_bytes()
-        for name in ["devops-agent", "sre-agent"]:
+        for name in ["verify-and-ops"]:
             with self.subTest(plugin=name):
                 self.assertEqual((ROOT / "plugins" / name / "hooks/hook_shell.py").read_bytes(), source)
 

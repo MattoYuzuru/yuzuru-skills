@@ -5,34 +5,10 @@
   },
   "plugins": [
     {
-      "name": "discovery-agent",
+      "name": "harness-engineering",
       "source": {
         "source": "local",
-        "path": "./plugins/discovery-agent"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Research"
-    },
-    {
-      "name": "product-agent",
-      "source": {
-        "source": "local",
-        "path": "./plugins/product-agent"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "architecture-agent",
-      "source": {
-        "source": "local",
-        "path": "./plugins/architecture-agent"
+        "path": "./plugins/harness-engineering"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -41,10 +17,10 @@
       "category": "Developer Tools"
     },
     {
-      "name": "devops-agent",
+      "name": "verify-and-ops",
       "source": {
         "source": "local",
-        "path": "./plugins/devops-agent"
+        "path": "./plugins/verify-and-ops"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -53,100 +29,16 @@
       "category": "Developer Tools"
     },
     {
-      "name": "harness-agent",
+      "name": "agentic-systems",
       "source": {
         "source": "local",
-        "path": "./plugins/harness-agent"
+        "path": "./plugins/agentic-systems"
       },
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
       "category": "Developer Tools"
-    },
-    {
-      "name": "agent-orchestration",
-      "source": {
-        "source": "local",
-        "path": "./plugins/agent-orchestration"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Developer Tools"
-    },
-    {
-      "name": "sde-agent",
-      "source": {
-        "source": "local",
-        "path": "./plugins/sde-agent"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Developer Tools"
-    },
-    {
-      "name": "frontend-agent",
-      "source": {
-        "source": "local",
-        "path": "./plugins/frontend-agent"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Developer Tools"
-    },
-    {
-      "name": "sre-agent",
-      "source": {
-        "source": "local",
-        "path": "./plugins/sre-agent"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Developer Tools"
-    },
-    {
-      "name": "cleaner-agent",
-      "source": {
-        "source": "local",
-        "path": "./plugins/cleaner-agent"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Developer Tools"
-    },
-    {
-      "name": "time-messenger",
-      "source": {
-        "source": "local",
-        "path": "./plugins/time-messenger"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "telegram",
-      "source": {
-        "source": "local",
-        "path": "./plugins/telegram"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
     }
   ]
 }

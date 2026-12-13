@@ -1,0 +1,33 @@
+{
+  "name": "harness-engineering",
+  "version": "0.2.0",
+  "description": "Repository harness engineering, mechanical fitness checks, architecture/migration safety, UI contrast verification, and pollution guardrails.",
+  "author": {
+    "name": "MattoYuzuru",
+    "url": "https://github.com/MattoYuzuru"
+  },
+  "repository": "https://github.com/MattoYuzuru/yuzuru-skills",
+  "keywords": [
+    "harness",
+    "architecture",
+    "migrations",
+    "accessibility",
+    "hygiene"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Harness Engineering",
+    "shortDescription": "Engineer agent-ready repos, migrations, and UI checks",
+    "longDescription": "Ratchet recurring agent friction into mechanical checks, enforce architecture and zero-downtime migration invariants, verify WCAG contrast/a11y, and block repository pollution.",
+    "developerName": "MattoYuzuru",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use Harness Engineering to audit repository readiness, fitness checks, and doc/artifact hygiene."
+    ]
+  },
+  "hooks": "./hooks/hooks.json"
+}

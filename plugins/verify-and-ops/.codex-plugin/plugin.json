@@ -1,0 +1,33 @@
+{
+  "name": "verify-and-ops",
+  "version": "0.2.0",
+  "description": "Adversarial verification, defensive app/infra/agentic security review, deployment safety, and PreToolUse Bash safety hooks.",
+  "author": {
+    "name": "MattoYuzuru",
+    "url": "https://github.com/MattoYuzuru"
+  },
+  "repository": "https://github.com/MattoYuzuru/yuzuru-skills",
+  "keywords": [
+    "verification",
+    "security",
+    "sre",
+    "devops",
+    "hooks"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Verify & Ops",
+    "shortDescription": "Adversarial review, security, deploy safety, and hooks",
+    "longDescription": "Independently falsify behavior and edge cases, review classic and agentic security boundaries, harden CI/deploy scripts, and block destructive shell or unauthorized load commands.",
+    "developerName": "MattoYuzuru",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use Verify & Ops to independently audit correctness, security boundaries, and deployment safety."
+    ]
+  },
+  "hooks": "./hooks/hooks.json"
+}

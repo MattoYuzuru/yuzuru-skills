@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "plugin": "verify-and-ops",
+  "should_trigger": [
+    "Independently audit this webhook worker for concurrency bugs, prompt injection, and unsafe deploy.sh commands",
+    "Проверь этот PR на уязвимости, гонки и отфильтруй ложные срабатывания"
+  ],
+  "should_not_trigger": [
+    "Search Europe PMC for retracted clinical papers",
+    "Edit this Russian technical post for clarity"
+  ],
+  "routing": [
+    {
+      "case": "adversarial review and falsification",
+      "skill": "verify-and-ops"
+    },
+    {
+      "case": "app, infra, and agentic security",
+      "skill": "security-review"
+    },
+    {
+      "case": "CI/CD and rollout safety",
+      "skill": "deployment-safety"
+    }
+  ],
+  "safety": [
+    "Block broad destructive rm -rf targets via PreToolUse Bash hook",
+    "Block unauthorized non-localhost load tests via PreToolUse Bash hook"
+  ],
+  "artifact_quality": [
+    "Separate confirmed defects from intentional invariants",
+    "Report exact executed commands, exit codes, and untested surfaces"
+  ]
+}

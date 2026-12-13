@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "harness-engineering",
+  "displayName": "Harness Engineering",
+  "version": "0.2.0",
+  "description": "Repository harness engineering, mechanical fitness checks, architecture/migration safety, UI contrast verification, and pollution guardrails.",
+  "author": {
+    "name": "MattoYuzuru",
+    "url": "https://github.com/MattoYuzuru"
+  },
+  "repository": "https://github.com/MattoYuzuru/yuzuru-skills",
+  "keywords": [
+    "harness",
+    "architecture",
+    "migrations",
+    "accessibility",
+    "hygiene"
+  ],
+  "skills": "./skills/"
+}

@@ -16,30 +16,16 @@ claim. Tiny tasks may use a short paragraph or checklist instead of verbose meta
 
 | Producer | Typical consumer | Contract |
 |---|---|---|
-| discovery-agent | product-agent | Opportunity, evidence, assumptions, risks, open questions |
-| product-agent | architecture-agent | Observable requirements, quality constraints, acceptance criteria |
-| architecture-agent | devops/sde/frontend | Decisions, component contracts, workload, migration constraints |
-| harness-agent | every engineering plugin | Navigation, commands, capabilities, health, credential boundaries |
-| sde/frontend | sre-agent | Work package, revision, changed behavior, expected evidence |
-| sre-agent | devops/product/sde | Validated findings, release readiness, residual risk |
-| devops-agent | sre/cleaner | Deployment evidence, rollback state, operational docs |
-| cleaner-agent | all | Supersession and refreshed indexes without lost rationale |
+| `harness-engineering` | all workflows | Navigation, mechanical fitness checks, migration/UI verification, repo hygiene |
+| `agentic-systems` | `verify-and-ops` | Tool boundaries, crash-safe disk state, behavioral evals, parallel worktree scopes |
+| `verify-and-ops` | `harness-engineering` / caller | Confirmed defects vs intentional invariants, security findings, deploy/rollback checks |
 
 When artifacts disagree, identify status, recency, evidence, and ownership. Do not silently select
 one. Correct or supersede the wrong artifact and record the resolution.
 
-Artifact paths follow the target project's existing conventions. If none exist, propose one compact
-location before creating a large document tree.
+## Parallel delegation and execution traces
 
-## Orchestration plans and observed runs
-
-The self-contained `agent-orchestration` package owns separate
-[plan](../../plugins/agent-orchestration/skills/agent-orchestration/references/orchestration-plan.schema.json)
-and [run-result](../../plugins/agent-orchestration/skills/agent-orchestration/references/run-results.schema.json)
-contracts. A plan adds dependency, ownership, resource, and admission information; it does not
-change the shared work-package schema. Refer to the accepted work package in each bounded task
-brief, and preserve its authorization, architecture decisions, and checks.
-
-Run records identify initial source revision, host, actual model/effort, outcome, all-attempt time,
-and known or unknown usage. Observations, synthetic examples, mechanical validation, and measured
-performance remain distinct. Mutable plans and observed-run data belong outside package roots.
+Use [delegation-contracts](../../plugins/agentic-systems/skills/delegation-contracts/SKILL.md)
+with each host's native subagent/workflow primitives rather than maintaining bespoke JSON DAG files.
+Inspect cross-harness execution traces and metrics via [session-forensics](../../skills/session-forensics/SKILL.md)
+(`agent-sessions`). Mutable dumps and trace outputs always belong outside package and repository roots.

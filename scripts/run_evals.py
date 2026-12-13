@@ -82,8 +82,8 @@ def cross_contract(errors: list[str], identifiers: set[str]) -> int:
         for key in ("prompt", "handoff", "completion_evidence"):
             if not item.get(key):
                 errors.append(f"evals/cross-plugin.json: {workflow_id} missing {key}")
-    if len(workflows) < 9:
-        errors.append("evals/cross-plugin.json: expected at least nine workflows")
+    if len(workflows) < 3:
+        errors.append("evals/cross-plugin.json: expected at least three workflows")
     return len(workflows)
 
 

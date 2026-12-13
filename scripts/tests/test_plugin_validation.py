@@ -18,8 +18,8 @@ class PluginValidationTests(unittest.TestCase):
 
     def test_detects_canonical_version_drift(self):
         with tempfile.TemporaryDirectory() as directory:
-            plugin = Path(directory) / "sde-agent"
-            shutil.copytree(ROOT / "plugins" / "sde-agent", plugin)
+            plugin = Path(directory) / "harness-engineering"
+            shutil.copytree(ROOT / "plugins" / "harness-engineering", plugin)
             manifest_path = plugin / ".claude-plugin" / "plugin.json"
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             manifest["version"] = "99.0.0"
@@ -31,8 +31,8 @@ class PluginValidationTests(unittest.TestCase):
 
     def test_manifest_loader_rejects_missing_components(self):
         with tempfile.TemporaryDirectory() as directory:
-            plugin = Path(directory) / "sde-agent"
-            shutil.copytree(ROOT / "plugins" / "sde-agent", plugin)
+            plugin = Path(directory) / "harness-engineering"
+            shutil.copytree(ROOT / "plugins" / "harness-engineering", plugin)
             shutil.rmtree(plugin / "skills")
 
             result = validate_package(plugin)
@@ -41,15 +41,14 @@ class PluginValidationTests(unittest.TestCase):
 
     def test_one_authored_skill_without_specialist_agent_is_valid(self):
         with tempfile.TemporaryDirectory() as directory:
-            plugin = Path(directory) / "sde-agent"
-            shutil.copytree(ROOT / "plugins" / "sde-agent", plugin)
-            shutil.rmtree(plugin / "agents")
+            plugin = Path(directory) / "harness-engineering"
+            shutil.copytree(ROOT / "plugins" / "harness-engineering", plugin)
             for child in (plugin / "skills").iterdir():
-                if child.name != "sde-agent":
+                if child.name != "harness-engineering":
                     shutil.rmtree(child)
-            (plugin / "skills" / "sde-agent" / "SKILL.md").write_text(
-                "---\nname: sde-agent\ndescription: Implement bounded software behavior. "
-                "Use when a concrete source change is requested.\n---\n\n"
+            (plugin / "skills" / "harness-engineering" / "SKILL.md").write_text(
+                "---\nname: harness-engineering\ndescription: Improve bounded repository harness checks. "
+                "Use when a concrete harness change is requested.\n---\n\n"
                 "Implement the local contract and run relevant checks.\n")
             result = validate_package(plugin)
             self.assertEqual(result.errors, [])

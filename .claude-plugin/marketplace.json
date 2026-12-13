@@ -4,91 +4,46 @@
     "name": "MattoYuzuru",
     "url": "https://github.com/MattoYuzuru/yuzuru-skills"
   },
-  "description": "Portable engineering skills and cross-agent plugins for product-to-production workflows.",
+  "description": "Compact, empirically benchmarked engineering skills and hook-backed plugins for frontier coding agents.",
   "plugins": [
     {
-      "name": "discovery-agent",
-      "source": "./plugins/discovery-agent",
-      "description": "Evidence-based opportunity discovery for products and major features.",
-      "category": "research",
-      "tags": ["discovery", "regional-fit", "competitors"]
-    },
-    {
-      "name": "product-agent",
-      "source": "./plugins/product-agent",
-      "description": "Proportional product requirements, MVP scope, and behavioral acceptance criteria.",
-      "category": "productivity",
-      "tags": ["prd", "requirements", "acceptance"]
-    },
-    {
-      "name": "architecture-agent",
-      "source": "./plugins/architecture-agent",
-      "description": "System architecture, component contracts, capacity modeling, and migration planning.",
+      "name": "harness-engineering",
+      "source": "./plugins/harness-engineering",
+      "description": "Repository harness engineering, mechanical fitness checks, architecture/migration safety, UI contrast verification, and pollution guardrails.",
       "category": "development",
-      "tags": ["architecture", "capacity", "migration"]
+      "tags": [
+        "harness",
+        "architecture",
+        "migrations",
+        "accessibility",
+        "hygiene"
+      ]
     },
     {
-      "name": "devops-agent",
-      "source": "./plugins/devops-agent",
-      "description": "Repository-adaptive delivery, infrastructure, deployment, and operational safety.",
+      "name": "verify-and-ops",
+      "source": "./plugins/verify-and-ops",
+      "description": "Adversarial verification, defensive app/infra/agentic security review, deployment safety, and PreToolUse Bash safety hooks.",
       "category": "development",
-      "tags": ["devops", "ci-cd", "deployment"]
+      "tags": [
+        "verification",
+        "security",
+        "sre",
+        "devops",
+        "hooks"
+      ]
     },
     {
-      "name": "harness-agent",
-      "source": "./plugins/harness-agent",
-      "description": "Repository navigation, capability inventory, and agent-readiness improvements.",
+      "name": "agentic-systems",
+      "source": "./plugins/agentic-systems",
+      "description": "Design and harden agentic software, MCP/CLI tool surfaces, crash-safe disk state, behavioral evals, and parallel delegation contracts.",
       "category": "development",
-      "tags": ["agents", "documentation", "navigation"]
-    },
-    {
-      "name": "agent-orchestration",
-      "source": "./plugins/agent-orchestration",
-      "description": "Adaptive delegation with dependency, resource, and completion-evidence checks.",
-      "category": "development",
-      "tags": ["agents", "orchestration", "parallelism"]
-    },
-    {
-      "name": "sde-agent",
-      "source": "./plugins/sde-agent",
-      "description": "Repository-adaptive software implementation, testing, debugging, and evidence.",
-      "category": "development",
-      "tags": ["implementation", "debugging", "testing"]
-    },
-    {
-      "name": "frontend-agent",
-      "source": "./plugins/frontend-agent",
-      "description": "Distinctive UX direction, frontend architecture, implementation, and visual verification.",
-      "category": "development",
-      "tags": ["frontend", "ux", "accessibility"]
-    },
-    {
-      "name": "sre-agent",
-      "source": "./plugins/sre-agent",
-      "description": "Independent software verification, reliability, performance, security, and release evidence.",
-      "category": "development",
-      "tags": ["sre", "reliability", "security"]
-    },
-    {
-      "name": "cleaner-agent",
-      "source": "./plugins/cleaner-agent",
-      "description": "Conservative code, documentation, and artifact hygiene with deletion evidence.",
-      "category": "development",
-      "tags": ["cleanup", "documentation", "dead-code"]
-    },
-    {
-      "name": "time-messenger",
-      "source": "./plugins/time-messenger",
-      "description": "Safe TiMe Messenger workflows backed by a semantic API v4 MCP server.",
-      "category": "productivity",
-      "tags": ["messenger", "time", "mcp"]
-    },
-    {
-      "name": "telegram",
-      "source": "./plugins/telegram",
-      "description": "Safe Telegram user workflows backed by a pinned TDLib MCP server.",
-      "category": "productivity",
-      "tags": ["messenger", "telegram", "tdlib"]
+      "tags": [
+        "agents",
+        "mcp",
+        "evals",
+        "delegation",
+        "worktrees"
+      ]
     }
   ]
 }

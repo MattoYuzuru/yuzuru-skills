@@ -5,6 +5,8 @@ description: Research the public web through Gemini with Google Search grounding
 
 # Google AI Search
 
+If your host already provides a built-in web search tool (such as `search_web`), prefer it first; use this helper when you need a standalone free-tier grounded CLI query across Codex, Claude Code, or DSH.
+
 ## Workflow
 
 1. Turn one decision or unknown into a precise query. Split a broad research assignment into

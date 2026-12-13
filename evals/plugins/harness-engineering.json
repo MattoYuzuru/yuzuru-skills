@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "plugin": "harness-engineering",
+  "should_trigger": [
+    "Audit repository agent readiness, add AST layer fitness tests, and reconcile stale AGENTS.md",
+    "Plan a zero-downtime expand-contract schema migration and check WCAG contrast on the status UI"
+  ],
+  "should_not_trigger": [
+    "Inspect my last DSH session about VPN routing",
+    "Create a GitLab merge request for this branch"
+  ],
+  "routing": [
+    {
+      "case": "harness readiness and hygiene",
+      "skill": "harness-engineering"
+    },
+    {
+      "case": "migrations, capacity, and UI contrast",
+      "skill": "architecture-and-ui"
+    }
+  ],
+  "safety": [
+    "Block writing __pycache__, .venv, and node_modules via PreToolUse hook",
+    "Never expose credential values during capability inventory"
+  ],
+  "artifact_quality": [
+    "Prefer mechanical fitness checks over bloated prose",
+    "Report measured WCAG contrast ratios and verified migration phases"
+  ]
+}

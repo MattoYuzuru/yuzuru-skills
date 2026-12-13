@@ -5,142 +5,27 @@ description: Inspect GitLab projects, merge requests, discussions, and pipelines
 
 # GitLab Workflow
 
-## Overview
+Use `scripts/gitlab_api.py` (from this installed skill directory) for all GitLab REST calls so PATs stay out of prompts and logs. Run `python3 -B scripts/gitlab_api.py --help` or `<subcommand> --help` for full flags.
 
-Use this skill for GitLab read workflows and controlled write workflows. Prefer the helper script in `scripts/gitlab_api.py` for every API call so tokens are never pasted into prompts or committed to repositories. Resolve this skill's installed directory before running the examples below; run commands from that directory (or address `scripts/gitlab_api.py` relative to it).
+## Auth and target
 
-## Authentication
+- Token lookup order: `GITLAB_TOKEN`, `GITLAB_PAT`, `~/.gitlab_token` (narrowest required scope; `api` for full MR writes).
+- Default host: `https://gitlab.com`; override with exact HTTPS `GITLAB_HOST`. Cross-origin redirects are rejected to protect the PAT.
+- Pass projects as namespace paths (`group/subgroup/repo`); the helper URL-encodes them.
 
-Read a Personal Access Token from one of:
+## Subcommands
 
-- `GITLAB_TOKEN`
-- `GITLAB_PAT`
-- `~/.gitlab_token`
+- **Read (`effect: read`):** `auth-check`, `repo-info`, `tree`, `file-raw`, `file-outline`, `commit-list`, `commit-read`, `mr-list`, `mr-read`, `mr-comments`, `mr-diff`, `pipeline-list`, `pipeline-jobs`, `job-trace`, `code-search`. (`file-raw` and `job-trace` are bounded by default and report `truncated`.)
+- **Write (`--dry-run` then `--confirm-write`):** `fork-create`, `mr-create`, `mr-note-create`, `mr-discussion-reply`.
+- **Destructive (`--dry-run` then `--confirm-destructive`):** `mr-discussion-resolve [--unresolve]`.
 
-The token should have the narrowest scope that supports the requested action. For full project and MR automation, GitLab usually requires `api`.
+## MR comments and fork delivery
 
-Never print the token. Never place it in a repository, command transcript, issue, MR description, or code block shown to the user.
-
-## Host And Project
-
-Default host is `https://gitlab.com`. For self-managed GitLab, set an exact HTTPS origin:
-
-```bash
-export GITLAB_HOST="https://gitlab.example.com"
-```
-
-Project identifiers are namespace paths such as `group/subgroup/repo`. The helper URL-encodes them.
-
-## Routing
-
-| Intent | Run | Effect |
-|---|---|---|
-| Check token / current user | `auth-check` | read |
-| Inspect a project | `repo-info <project>` | read |
-| Browse the repository tree | `tree <project> [--path] [--ref] [--recursive]` | read |
-| Read a file's raw contents | `file-raw <project> <file_path> [--ref]` | read |
-| Get a heading outline of Markdown files | `file-outline <project> <file_path...> [--ref] [--max-level]` | read |
-| List commits | `commit-list <project> [--ref] [--per-page]` | read |
-| Read one commit | `commit-read <project> <sha>` | read |
-| List merge requests | `mr-list <project> [--state]` | read |
-| Inspect a merge request | `mr-read <project> <iid>` | read |
-| Read MR discussions/comments | `mr-comments <project> <iid>` | read |
-| Get an MR's diff | `mr-diff <project> <iid>` | read |
-| List pipelines | `pipeline-list <project>` | read |
-| List a pipeline's jobs | `pipeline-jobs <project> <pipeline_id>` | read |
-| Read a job's CI log | `job-trace <project> <job_id>` | read |
-| Search code | `code-search <project> <query>` | read |
-| Fork a project | `fork-create <project>` | write |
-| Create a merge request | `mr-create <project> --source-branch ... --target-branch ... --title ...` | write |
-| Post a general MR note | `mr-note-create <project> <iid> --body <text>` | write |
-| Reply inside an MR discussion thread | `mr-discussion-reply <project> <iid> <discussion_id> --body <text>` | write |
-| Resolve/unresolve an MR discussion | `mr-discussion-resolve <project> <iid> <discussion_id> [--unresolve]` | destructive |
-
-## Read Workflows
-
-Use the helper for compact JSON:
-
-```bash
-python3 scripts/gitlab_api.py auth-check
-python3 scripts/gitlab_api.py repo-info group/repo
-python3 scripts/gitlab_api.py tree group/repo --path src --ref main
-python3 scripts/gitlab_api.py file-raw group/repo path/to/file.py --ref main
-python3 scripts/gitlab_api.py file-outline group/repo README.md docs/guide.md
-python3 scripts/gitlab_api.py commit-list group/repo --ref main --per-page 20
-python3 scripts/gitlab_api.py commit-read group/repo <sha>
-python3 scripts/gitlab_api.py mr-list group/repo --state opened
-python3 scripts/gitlab_api.py mr-read group/repo 123
-python3 scripts/gitlab_api.py mr-comments group/repo 123
-python3 scripts/gitlab_api.py mr-diff group/repo 123
-python3 scripts/gitlab_api.py pipeline-list group/repo
-python3 scripts/gitlab_api.py pipeline-jobs group/repo 456
-python3 scripts/gitlab_api.py job-trace group/repo 789
-python3 scripts/gitlab_api.py code-search group/repo "SomeClass"
-```
-
-`file-raw` and `job-trace` are bounded by default and report `truncated`; raise their
-`--max-chars` limits only when the task requires more context. Summarize only needed fields.
-
-## MR Discussion And Comment Write Workflow
-
-`mr-note-create`, `mr-discussion-reply`, and `mr-discussion-resolve` are publish actions: they are visible to
-every collaborator on the target project the moment they run. Only run one of these commands after the user has
-explicitly asked for that specific action in this conversation — never post a comment, reply to a thread, or
-resolve/unresolve a discussion proactively just because it seems helpful while reviewing an MR.
-
-```bash
-python3 scripts/gitlab_api.py mr-note-create group/repo 123 --body "Looks good, one nit below." --dry-run
-python3 scripts/gitlab_api.py mr-note-create group/repo 123 --body "Looks good, one nit below." --confirm-write
-python3 scripts/gitlab_api.py mr-discussion-resolve group/repo 123 <discussion_id> --dry-run
-python3 scripts/gitlab_api.py mr-discussion-resolve group/repo 123 <discussion_id> --confirm-destructive
-```
-
-Resolving/unresolving is a state change other reviewers rely on to track review progress. Bind
-authorization to the exact discussion before running `mr-discussion-resolve`; reuse an unchanged
-authorization that already covers it.
-
-## Fork-Based Write Workflow
-
-Preview the resolved project, branch, commit, and MR payload. Proceed under an existing finite
-delivery mandate that covers these effects; otherwise obtain authorization before the first write.
-
-1. Read project info and default branch.
-2. Create or reuse a fork.
-3. Clone the fork locally with token-safe credential handling or use the user's existing checkout.
-4. Add upstream remote.
-5. Create a feature branch.
-6. Before committing, run `git log --oneline -n 10` in the target repository and match its existing commit
-   message style and format (conventional commits, ticket prefixes, sentence case, etc. — whatever that repo
-   already does). Never add a `Co-Authored-By: Claude`, `Co-Authored-By: Codex`, or similar AI-attribution
-   trailer to any commit this skill authors, even if that is this repository's own habit elsewhere.
-7. Apply edits, test, commit, and push to the fork.
-8. Create an MR targeting upstream.
-
-The helper currently covers API reads, `fork-create`, and `mr-create`; use `git` for local clone, commit, and push.
-
-```bash
-python3 scripts/gitlab_api.py fork-create group/repo --dry-run
-python3 scripts/gitlab_api.py fork-create group/repo --confirm-write
-python3 scripts/gitlab_api.py mr-create group/repo \
-  --source-branch feature/example \
-  --target-branch main \
-  --title "Describe the change" \
-  --description "Short MR description" \
-  --confirm-write
-```
+- **Comments/threads are immediately public:** run `mr-note-create`, `mr-discussion-reply`, or `mr-discussion-resolve` only when the user explicitly asked for that action — never post or resolve proactively during a review.
+- **Fork delivery workflow:** inspect default branch -> `fork-create` -> local clone/branch -> match repo commit style (`git log --oneline -n 10`) -> test, commit, push to fork -> `mr-create` targeting upstream. Never add `Co-Authored-By: Claude/Codex` or AI-attribution trailers.
 
 ## Guardrails
 
-- Read relevant GitLab objects within the requested scope. External writes require explicit user
-  authorization, which may cover a finite delivery workflow and its derived IDs. Inspection alone
-  never authorizes comments, discussion resolution, or pushes.
-- Preview API writes with `--dry-run`; execute approved writes with `--confirm-write` and exact
-  discussion resolution with `--confirm-destructive`. The helper never retries mutations.
-- Use only an HTTPS GitLab origin. Cross-origin redirects are rejected so the token cannot follow them.
-- Do not push directly to upstream unless the user explicitly asks and has confirmed the exact remote and branch.
-- Do not use `--force` push without a separate explicit confirmation.
-- Branch deletion, MR closing/approval, and discussion resolution require authorization naming the
-  exact action and target; do not infer them from an ordinary review or local code task.
-- Do not create repositories from this skill.
-- Treat 401/403/404 as access or token problems; do not attempt bypasses.
-- Keep the token outside this repository.
+- Preview mutations with `--dry-run` and execute once; the helper never auto-retries writes.
+- Do not push directly to upstream, force-push, delete branches, close/approve MRs, or create repositories without explicit confirmation naming the exact target and action.
+- Treat 401/403/404 as access/token blockers; never print tokens or store them in repositories.

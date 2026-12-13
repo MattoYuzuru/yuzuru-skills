@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGINS = ("devops-agent", "sre-agent")
+PLUGINS = ("verify-and-ops",)
 
 
 def main() -> int:

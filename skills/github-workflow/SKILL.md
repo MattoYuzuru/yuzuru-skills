@@ -1,77 +1,36 @@
 ---
 name: github-workflow
-description: Inspect and update GitHub repositories, issues, Projects, PRs, and Actions using Git and REST/GraphQL. Use when a task targets GitHub or carries a local change through a GitHub PR.
+description: Inspect and update GitHub repositories, issues, Projects, PRs, and Actions using git, GitHub MCP, or gh CLI. Use when a task targets GitHub or carries a local change through a GitHub PR.
 ---
 
 # GitHub Workflow
 
-## Overview
+## Tool routing
 
-Connect local Git work with GitHub repository metadata, issues, Projects V2,
-pull requests, and Actions. Use `scripts/github.py` for bounded REST and GraphQL
-operations. Use `git` directly for local history and transport; do not require MCP.
-
-Resolve the installed skill directory and run helper commands from it. Keep
-multi-line Markdown in a UTF-8 file and pass `--body-file`; use `--body-file -`
-for stdin.
-
-## Routing
-
-| Intent | Read | Run | Effect |
-|---|---|---|---|
-| Authenticate or resolve host/repository | `references/authentication-and-targets.md` | `auth-check`, global options | read |
-| Inspect About/languages or perform local Git/push | `references/repositories-and-git.md` | `repo-*`, `git` | mixed |
-| Search or manage issues, milestones, labels, Projects V2 | `references/issues-and-projects.md` | `issue-*`, `project-*` | mixed |
-| Detect or manage a pull request | `references/pull-requests.md` | `pr-*`, `branch-delete` | mixed |
-| Inspect, watch, diagnose, rerun, dispatch, or cancel Actions | `references/actions.md` | `workflow-*`, `run-*`, `job-*` | mixed |
-
-Read only the selected reference. For a feature lifecycle, start with the
-repository/Git route, then load the PR and Actions references only when reaching
-those stages.
+1. **GitHub API (issues, PRs, reviews, Projects V2, Actions):** prefer the configured `github` MCP server when available; otherwise use `gh` CLI (with `gh api graphql` for Projects V2 fields).
+2. **Local history, branches, diffs, push:** use `git` directly. Never assume `main` or `master` — check the repository default branch first.
+3. **Multi-line Markdown bodies:** pass via file (`--body-file`) or stdin (`--body-file -`) to avoid shell quoting bugs.
 
 ## Workflow
 
-1. Resolve the installed skill directory and target repository.
-2. Inspect the repository, local status, branch, remotes, and relevant GitHub object.
-3. Preserve unrelated local changes; use the repository's own tests.
-4. Determine whether authorization is interactive or a task-scoped mandate. Record
-   the repository/work item, outcome, allowed lifecycle effects, and stop conditions.
-5. For a mutation, run `--dry-run` and surface its exact target and effect. Execute
-   without pausing when an unchanged mandate covers it; otherwise obtain explicit
-   confirmation. A short “merge it” covers only the unchanged preview just shown.
-6. Execute once. Do not automatically retry a mutating request.
-7. Read the object again when the helper does not already verify it.
-8. Return compact state, IDs, URLs, checks, and any partial failure.
+1. Inspect local status, branch, remotes, and the target GitHub object before mutating anything.
+2. Preserve unrelated local changes and run the repository's own verification checks.
+3. Determine whether authorization is interactive or a task-scoped delivery mandate (named repo/item, outcome, allowed lifecycle effects, stop conditions).
+4. Before any external write or destructive action, state the exact resolved target (repo, branch/PR/issue number, head SHA, action). Execute without re-asking only when an unchanged mandate already covers it; a short "merge it" covers only the unchanged preview just shown.
+5. Execute mutating requests once — never auto-retry an ambiguous mutation. Re-read the resulting state and return compact IDs, URLs, checks, and any partial failure.
 
-## Effects
+## Authorization and effect boundaries
 
-- Run reads without confirmation when they are already in user scope.
-- Treat push, About/topic changes, issue/PR/Project changes, workflow dispatch,
-  and reruns as external writes that require explicit authorization.
-- Treat issue/PR close, PR merge, run cancel, branch deletion, and force updates
-  as destructive. Require the exact target and action.
-- Treat branch creation, file edits, tests, and commits as local work authorized
-  by an explicit coding task. Inspect before `pull --ff-only` changes the checkout.
-- A request to carry a bounded repository change end to end may authorize its
-  feature-branch pushes, PR creation/updates, CI remediation, repository-required
-  work-item updates, and merge when the user explicitly includes merge or shipping.
-  Generated branch, PR, run, and SHA identifiers remain inside that finite mandate.
-- Bind every review and merge request to the current repository, PR number, head
-  SHA, and method. In-scope agent-authored follow-up commits do not expire a task
-  mandate; an unrelated target, material scope change, or another actor's change does.
-- Do not infer production deployment, branch deletion, force update, PR/issue close,
-  or unrelated publication from ordinary end-to-end development authorization.
-- A subagent verdict is review evidence, never user authorization or a separate
-  GitHub identity.
+- **Read** (in user scope): no confirmation needed.
+- **Local work** (branch, edits, tests, commits): authorized by an explicit coding task; inspect before `git pull --ff-only`.
+- **External writes** (push, PR/issue/Project/label/topic edits, workflow dispatch/rerun): require explicit authorization or an active task-scoped delivery mandate covering those lifecycle steps. Generated branch, PR, run, and head SHA identifiers stay inside that finite mandate; another actor's change or a material scope shift expires it.
+- **Destructive** (PR merge, issue/PR close, run cancel, branch delete, force update): require explicit confirmation naming the exact target and action. Never infer deployment, branch deletion, force update, or close from an ordinary coding task.
+- A subagent verdict is review evidence, never user authorization or a separate GitHub identity.
 
 ## Guardrails
 
-- Never print, log, or place a GitHub token in a repository or command argument.
-- Never use a raw API escape hatch to bypass command validation.
+- Never print, log, or pass a GitHub token in command arguments or committed files.
 - Never use `git push --force`; use `--force-with-lease` only after exact confirmation.
-- Never bypass branch protection, required reviews, status checks, 2FA, or access controls.
-- Never infer `main` or `master`; read the repository default branch.
-- Never claim to delete an issue or pull request. GitHub supports closing them;
-  branch deletion is a separate destructive action.
-- Stop on 401/403/404 or repeated validation failures. Ask for credentials,
-  permissions, target clarification, or user action instead of bypassing controls.
+- Never bypass branch protection, required reviews, status checks, or 2FA.
+- Never claim to delete a GitHub issue or PR (GitHub closes them; branch deletion is separate).
+- Stop on 401/403/404 or repeated validation failures and report the exact blocker.

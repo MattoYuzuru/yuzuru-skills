@@ -1,0 +1,32 @@
+{
+  "name": "agentic-systems",
+  "version": "0.2.0",
+  "description": "Design and harden agentic software, MCP/CLI tool surfaces, crash-safe disk state, behavioral evals, and parallel delegation contracts.",
+  "author": {
+    "name": "MattoYuzuru",
+    "url": "https://github.com/MattoYuzuru"
+  },
+  "repository": "https://github.com/MattoYuzuru/yuzuru-skills",
+  "keywords": [
+    "agents",
+    "mcp",
+    "evals",
+    "delegation",
+    "worktrees"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agentic Systems",
+    "shortDescription": "Build resilient agents, MCP tools, evals, and delegation",
+    "longDescription": "Apply modern agentic architecture patterns: bounded tool surfaces, Code Mode/CLI design, atomic disk-backed long-horizon state, behavioral trajectory evals, and conflict-free subagent delegation.",
+    "developerName": "MattoYuzuru",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use Agentic Systems to design or harden agent tools, long-horizon state, evals, or parallel delegation."
+    ]
+  }
+}

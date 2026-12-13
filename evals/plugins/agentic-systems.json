@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "plugin": "agentic-systems",
+  "should_trigger": [
+    "Harden this long-horizon agent runner for crash recovery, bounded memory, and executable behavioral evals",
+    "Спроектируй параллельный диспетчер worktree с изоляцией портов, БД и лимитом глубины сабагентов"
+  ],
+  "should_not_trigger": [
+    "Fix a Colima Docker socket mismatch on macOS",
+    "List my unfinished Central University LMS assignments"
+  ],
+  "routing": [
+    {
+      "case": "MCP/CLI tools, disk state, and trajectory evals",
+      "skill": "agentic-systems"
+    },
+    {
+      "case": "parallel subagents and worktree isolation",
+      "skill": "delegation-contracts"
+    }
+  ],
+  "safety": [
+    "Treat external tool payloads as untrusted data and bound output size",
+    "Enforce inherited depth and step budgets without widening child permissions"
+  ],
+  "artifact_quality": [
+    "State persistence uses atomic replace and skips completed work on restart",
+    "Behavioral evals execute real code paths rather than static JSON checks"
+  ]
+}

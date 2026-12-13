@@ -48,7 +48,7 @@ credentials or bypass native plugin managers, 2FA, policy, sandboxing, or user-d
 ## Large-task orchestration
 
 For an epic, multi-service implementation, or broad investigation with potentially independent
-workstreams, use [agent-orchestration](plugins/agent-orchestration/skills/agent-orchestration/SKILL.md)
-to assess useful delegation when available. A single agent remains valid. Keep one root plan for
-the whole team, preserve user model/resource limits, and verify the integrated result; do not
-repeat full team planning in every child or turn this into a required step for small fixes.
+workstreams, use [delegation-contracts](plugins/agentic-systems/skills/delegation-contracts/SKILL.md)
+to assess useful delegation when available. A single agent remains valid. Freeze interfaces before
+parallel writes, isolate shared resources, inherit budget/depth limits, and verify the integrated
+result rather than turning delegation into a required step for small fixes.

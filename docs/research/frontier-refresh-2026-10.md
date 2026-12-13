@@ -57,52 +57,52 @@ behavioral improvement.
 | Skill | Before/after description characters | Disposition and protected behavior |
 |---|---:|---|
 | [central-university-lms](../../skills/central-university-lms/SKILL.md) | 354 / 354 | Deferred; existing authenticated contract retained. |
-| [fetch-public-docs](../../skills/fetch-public-docs/SKILL.md) | 284 / 173 | Updated discovery; Use the bridge only for public allowlisted URLs after a qualifying network failure. |
+| `fetch-public-docs` *(retired Dec 2026)* | 284 / 173 | Updated discovery; Use the bridge only for public allowlisted URLs after a qualifying network failure. |
 | [github-workflow](../../skills/github-workflow/SKILL.md) | 382 / 180 | Updated discovery; Resolve GitHub objects, use bounded helper output, and bind external writes to authorization. |
 | [gitlab-workflow](../../skills/gitlab-workflow/SKILL.md) | 360 / 169 | Updated discovery; Use GitLab target IDs and compact REST reads; do not post review comments without authorization. |
 | [google-ai-search](../../skills/google-ai-search/SKILL.md) | 263 / 189 | Updated discovery; Use focused public queries, inspect primary pages, and report missing grounding or truncation. |
-| [google-sheets-workflow](../../skills/google-sheets-workflow/SKILL.md) | 387 / 186 | Updated discovery; Preserve the requested access mode; probe existing access before setup, and require writes to be authorized. |
-| [jira-workflow](../../skills/jira-workflow/SKILL.md) | 296 / 161 | Updated discovery; Resolve real metadata, preserve finite authorization, and reconcile ambiguous writes without resending. |
-| [meeting-artifacts-workflow](../../skills/meeting-artifacts-workflow/SKILL.md) | 226 / 167 | Updated discovery; Retrieve targeted meeting evidence, retain timestamps, and mark missing transcripts or ownership. |
-| [messenger-workflow](../../skills/messenger-workflow/SKILL.md) | 222 / 160 | Updated discovery; Resolve provider/account/targets and preserve session grant boundaries and read state. |
+| `google-sheets-workflow` *(retired Dec 2026)* | 387 / 186 | Updated discovery; Preserve the requested access mode; probe existing access before setup, and require writes to be authorized. |
+| `jira-workflow` *(retired Dec 2026)* | 296 / 161 | Updated discovery; Resolve real metadata, preserve finite authorization, and reconcile ambiguous writes without resending. |
+| `meeting-artifacts-workflow` *(retired Dec 2026)* | 226 / 167 | Updated discovery; Retrieve targeted meeting evidence, retain timestamps, and mark missing transcripts or ownership. |
+| `messenger-workflow` *(retired Dec 2026)* | 222 / 160 | Updated discovery; Resolve provider/account/targets and preserve session grant boundaries and read state. |
 | [russian-editorial-style](../../skills/russian-editorial-style/SKILL.md) | 447 / 187 | Updated discovery; Deliver the requested edit with facts, quotations, uncertainty, and voice preserved. |
 | [search-workflow](../../skills/search-workflow/SKILL.md) | 257 / 170 | Updated discovery; Constrain local roots, use bounded lexical search first, and avoid optional installation gates. |
-| [write-kotlin](../../skills/write-kotlin/SKILL.md) | 278 / 188 | Updated discovery; Respect configured Kotlin compatibility and finish relevant tests without a mandatory specialist handoff. |
-| [architecture-agent](../../plugins/architecture-agent/skills/architecture-agent/SKILL.md) | 227 / 162 | Updated discovery; Choose proportional architecture and explicit contracts; do not deploy or invent workload measurements. |
-| [architecture-capacity](../../plugins/architecture-agent/skills/architecture-capacity/SKILL.md) | 185 / 160 | Updated discovery; Show units, formulas, uncertainty, and the decision supported by capacity estimates. |
-| [architecture-migration](../../plugins/architecture-agent/skills/architecture-migration/SKILL.md) | 192 / 179 | Updated discovery; Separate migration planning from execution and retain verifiable rollback and reconciliation. |
-| [cleaner-agent](../../plugins/cleaner-agent/skills/cleaner-agent/SKILL.md) | 274 / 183 | Updated discovery; Classify before cleanup, check dynamic references, and obtain exact authorization for deletion. |
-| [cleanup-audit](../../plugins/cleaner-agent/skills/cleanup-audit/SKILL.md) | 236 / 159 | Updated discovery; Return candidate evidence, confidence, retention, and recovery; keep the audit read-only. |
-| [documentation-reconciliation](../../plugins/cleaner-agent/skills/documentation-reconciliation/SKILL.md) | 221 / 158 | Updated discovery; Compare authority and runtime evidence; preserve unresolved conflicts instead of assuming code is correct. |
-| [delivery-pipeline](../../plugins/devops-agent/skills/delivery-pipeline/SKILL.md) | 216 / 149 | Updated discovery; Validate job semantics and trust boundaries; distinguish local simulation from hosted execution. |
-| [deployment-safety](../../plugins/devops-agent/skills/deployment-safety/SKILL.md) | 189 / 162 | Updated discovery; Resolve environment and authorization, execute once, verify health and rollback conditions. |
-| [devops-agent](../../plugins/devops-agent/skills/devops-agent/SKILL.md) | 239 / 154 | Updated discovery; Make scoped operational changes with effect levels and evidence; avoid implicit production work. |
-| [discovery-agent](../../plugins/discovery-agent/skills/discovery-agent/SKILL.md) | 201 / 156 | Updated discovery; Preserve the user’s context and assess uncertainty without inventing market or interview evidence. |
-| [discovery-research](../../plugins/discovery-agent/skills/discovery-research/SKILL.md) | 202 / 177 | Updated discovery; Answer decision-critical research questions with current primary evidence and coverage gaps. |
-| [discovery-synthesis](../../plugins/discovery-agent/skills/discovery-synthesis/SKILL.md) | 187 / 161 | Updated discovery; Lead with a supported recommendation and decisive uncertainty; do not claim user validation. |
-| [frontend-agent](../../plugins/frontend-agent/skills/frontend-agent/SKILL.md) | 213 / 160 | Updated discovery; Reuse established direction for focused fixes and verify relevant UI behavior without mandatory design rounds. |
-| [frontend-verification](../../plugins/frontend-agent/skills/frontend-verification/SKILL.md) | 186 / 167 | Updated discovery; Report observed visual/device/accessibility evidence and explicit unverified surfaces. |
-| [visual-direction](../../plugins/frontend-agent/skills/visual-direction/SKILL.md) | 195 / 168 | Updated discovery; Resolve meaningful aesthetic choices without enforcing a quota of alternatives or inventing brand constraints. |
-| [capability-inventory](../../plugins/harness-agent/skills/capability-inventory/SKILL.md) | 191 / 169 | Updated discovery; Separate declared, installed, enabled, authenticated, healthy, and tested capabilities. |
-| [harness-agent](../../plugins/harness-agent/skills/harness-agent/SKILL.md) | 251 / 176 | Updated discovery; Fix observed friction with the smallest maintainable remedy and do not invent savings. |
-| [repository-navigation](../../plugins/harness-agent/skills/repository-navigation/SKILL.md) | 195 / 154 | Updated discovery; Use concise links and scoped instructions; preserve authoritative context and validate paths. |
-| [product-acceptance](../../plugins/product-agent/skills/product-acceptance/SKILL.md) | 205 / 159 | Updated discovery; Define preconditions, events, and outcomes without prescribing architecture or implying test execution. |
-| [product-agent](../../plugins/product-agent/skills/product-agent/SKILL.md) | 222 / 178 | Updated discovery; Produce proportional product requirements with observable behavior and explicit unknowns. |
-| [product-requirements](../../plugins/product-agent/skills/product-requirements/SKILL.md) | 192 / 143 | Updated discovery; Model only roles and artifacts that change behavior; preserve stable IDs and conflicting requirements. |
-| [implementation-evidence](../../plugins/sde-agent/skills/implementation-evidence/SKILL.md) | 209 / 174 | Updated discovery; Distinguish validation levels, exact executed checks, and missing evidence without mandatory report files. |
-| [implementation-planning](../../plugins/sde-agent/skills/implementation-planning/SKILL.md) | 225 / 173 | Updated discovery; Use a proportional plan; no second approval gate for already authorized bounded local work. |
-| [sde-agent](../../plugins/sde-agent/skills/sde-agent/SKILL.md) | 232 / 186 | Updated discovery; Complete scoped implementation and required checks; avoid mandatory plans, reports, or reviewer agents. |
-| [defensive-security-review](../../plugins/sre-agent/skills/defensive-security-review/SKILL.md) | 222 / 156 | Updated discovery; Validate reachability and impact against trust boundaries without exposing secrets or expanding targets. |
-| [finding-validation](../../plugins/sre-agent/skills/finding-validation/SKILL.md) | 210 / 154 | Updated discovery; Classify from evidence, separate confidence from impact, and retain rejection rationale. |
-| [performance-analysis](../../plugins/sre-agent/skills/performance-analysis/SKILL.md) | 236 / 167 | Updated discovery; Use competing hypotheses and discriminating measurements; keep load execution within authorization. |
-| [release-readiness](../../plugins/sre-agent/skills/release-readiness/SKILL.md) | 212 / 171 | Updated discovery; Tie readiness to candidate/environment evidence; a verdict neither deploys nor silently accepts risk. |
-| [reliability-testing](../../plugins/sre-agent/skills/reliability-testing/SKILL.md) | 198 / 164 | Updated discovery; Exercise a defined claim inside the authorized envelope and verify restoration and cleanup. |
-| [sre-agent](../../plugins/sre-agent/skills/sre-agent/SKILL.md) | 245 / 174 | Updated discovery; Match verification to the claim and stop after required checks; do not force a release audit or subagent. |
-| [verification-strategy](../../plugins/sre-agent/skills/verification-strategy/SKILL.md) | 228 / 158 | Updated discovery; Define claims, expected evidence, isolation, and exclusions without testing every layer mechanically. |
-| [telegram](../../plugins/telegram/skills/telegram/SKILL.md) | 236 / 166 | Updated discovery; Preserve TDLib IDs, forum/thread distinctions, bounded reads, and exact messenger authorization. |
-| [telegram-setup](../../plugins/telegram/skills/telegram-setup/SKILL.md) | 195 / 175 | Updated discovery; Inspect runtime status before new login; use official authorization and never expose credentials. |
-| [time-messenger](../../plugins/time-messenger/skills/time-messenger/SKILL.md) | 221 / 145 | Updated discovery; Preserve TiMe IDs and unsupported topic outcomes; execute authorized mutations once and verify. |
-| [time-messenger-setup](../../plugins/time-messenger/skills/time-messenger-setup/SKILL.md) | 175 / 166 | Updated discovery; Use exact HTTPS origin and private credential entry; login does not authorize message writes. |
+| `write-kotlin` *(retired Dec 2026)* | 278 / 188 | Updated discovery; Respect configured Kotlin compatibility and finish relevant tests without a mandatory specialist handoff. |
+| `architecture-agent` *(retired Dec 2026)* | 227 / 162 | Updated discovery; Choose proportional architecture and explicit contracts; do not deploy or invent workload measurements. |
+| `architecture-capacity` *(retired Dec 2026)* | 185 / 160 | Updated discovery; Show units, formulas, uncertainty, and the decision supported by capacity estimates. |
+| `architecture-migration` *(retired Dec 2026)* | 192 / 179 | Updated discovery; Separate migration planning from execution and retain verifiable rollback and reconciliation. |
+| `cleaner-agent` *(retired Dec 2026)* | 274 / 183 | Updated discovery; Classify before cleanup, check dynamic references, and obtain exact authorization for deletion. |
+| `cleanup-audit` *(retired Dec 2026)* | 236 / 159 | Updated discovery; Return candidate evidence, confidence, retention, and recovery; keep the audit read-only. |
+| `documentation-reconciliation` *(retired Dec 2026)* | 221 / 158 | Updated discovery; Compare authority and runtime evidence; preserve unresolved conflicts instead of assuming code is correct. |
+| `delivery-pipeline` *(retired Dec 2026)* | 216 / 149 | Updated discovery; Validate job semantics and trust boundaries; distinguish local simulation from hosted execution. |
+| `deployment-safety` *(retired Dec 2026)* | 189 / 162 | Updated discovery; Resolve environment and authorization, execute once, verify health and rollback conditions. |
+| `devops-agent` *(retired Dec 2026)* | 239 / 154 | Updated discovery; Make scoped operational changes with effect levels and evidence; avoid implicit production work. |
+| `discovery-agent` *(retired Dec 2026)* | 201 / 156 | Updated discovery; Preserve the user’s context and assess uncertainty without inventing market or interview evidence. |
+| `discovery-research` *(retired Dec 2026)* | 202 / 177 | Updated discovery; Answer decision-critical research questions with current primary evidence and coverage gaps. |
+| `discovery-synthesis` *(retired Dec 2026)* | 187 / 161 | Updated discovery; Lead with a supported recommendation and decisive uncertainty; do not claim user validation. |
+| `frontend-agent` *(retired Dec 2026)* | 213 / 160 | Updated discovery; Reuse established direction for focused fixes and verify relevant UI behavior without mandatory design rounds. |
+| `frontend-verification` *(retired Dec 2026)* | 186 / 167 | Updated discovery; Report observed visual/device/accessibility evidence and explicit unverified surfaces. |
+| `visual-direction` *(retired Dec 2026)* | 195 / 168 | Updated discovery; Resolve meaningful aesthetic choices without enforcing a quota of alternatives or inventing brand constraints. |
+| `capability-inventory` *(retired Dec 2026)* | 191 / 169 | Updated discovery; Separate declared, installed, enabled, authenticated, healthy, and tested capabilities. |
+| `harness-agent` *(retired Dec 2026)* | 251 / 176 | Updated discovery; Fix observed friction with the smallest maintainable remedy and do not invent savings. |
+| `repository-navigation` *(retired Dec 2026)* | 195 / 154 | Updated discovery; Use concise links and scoped instructions; preserve authoritative context and validate paths. |
+| `product-acceptance` *(retired Dec 2026)* | 205 / 159 | Updated discovery; Define preconditions, events, and outcomes without prescribing architecture or implying test execution. |
+| `product-agent` *(retired Dec 2026)* | 222 / 178 | Updated discovery; Produce proportional product requirements with observable behavior and explicit unknowns. |
+| `product-requirements` *(retired Dec 2026)* | 192 / 143 | Updated discovery; Model only roles and artifacts that change behavior; preserve stable IDs and conflicting requirements. |
+| `implementation-evidence` *(retired Dec 2026)* | 209 / 174 | Updated discovery; Distinguish validation levels, exact executed checks, and missing evidence without mandatory report files. |
+| `implementation-planning` *(retired Dec 2026)* | 225 / 173 | Updated discovery; Use a proportional plan; no second approval gate for already authorized bounded local work. |
+| `sde-agent` *(retired Dec 2026)* | 232 / 186 | Updated discovery; Complete scoped implementation and required checks; avoid mandatory plans, reports, or reviewer agents. |
+| `defensive-security-review` *(retired Dec 2026)* | 222 / 156 | Updated discovery; Validate reachability and impact against trust boundaries without exposing secrets or expanding targets. |
+| `finding-validation` *(retired Dec 2026)* | 210 / 154 | Updated discovery; Classify from evidence, separate confidence from impact, and retain rejection rationale. |
+| `performance-analysis` *(retired Dec 2026)* | 236 / 167 | Updated discovery; Use competing hypotheses and discriminating measurements; keep load execution within authorization. |
+| `release-readiness` *(retired Dec 2026)* | 212 / 171 | Updated discovery; Tie readiness to candidate/environment evidence; a verdict neither deploys nor silently accepts risk. |
+| `reliability-testing` *(retired Dec 2026)* | 198 / 164 | Updated discovery; Exercise a defined claim inside the authorized envelope and verify restoration and cleanup. |
+| `sre-agent` *(retired Dec 2026)* | 245 / 174 | Updated discovery; Match verification to the claim and stop after required checks; do not force a release audit or subagent. |
+| `verification-strategy` *(retired Dec 2026)* | 228 / 158 | Updated discovery; Define claims, expected evidence, isolation, and exclusions without testing every layer mechanically. |
+| `telegram` *(retired Dec 2026)* | 236 / 166 | Updated discovery; Preserve TDLib IDs, forum/thread distinctions, bounded reads, and exact messenger authorization. |
+| `telegram-setup` *(retired Dec 2026)* | 195 / 175 | Updated discovery; Inspect runtime status before new login; use official authorization and never expose credentials. |
+| `time-messenger` *(retired Dec 2026)* | 221 / 145 | Updated discovery; Preserve TiMe IDs and unsupported topic outcomes; execute authorized mutations once and verify. |
+| `time-messenger-setup` *(retired Dec 2026)* | 175 / 166 | Updated discovery; Use exact HTTPS origin and private credential entry; login does not authorize message writes. |
 
 ## Measured scope and limits
 

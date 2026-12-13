@@ -1,0 +1,8 @@
+- insert:
+    - id: yuzuru-skill-filesystem-verify-and-ops
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: yuzuru-verify-and-ops
+        includeDefaultRoots: false
+        customSkillDirs:
+          - !!js "process.getBuiltinModule('node:url').fileURLToPath(new URL('node_modules/yuzuru-verify-and-ops/skills/', baseUrl))"

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "verify-and-ops",
+  "displayName": "Verify & Ops",
+  "version": "0.2.0",
+  "description": "Adversarial verification, defensive app/infra/agentic security review, deployment safety, and PreToolUse Bash safety hooks.",
+  "author": {
+    "name": "MattoYuzuru",
+    "url": "https://github.com/MattoYuzuru"
+  },
+  "repository": "https://github.com/MattoYuzuru/yuzuru-skills",
+  "keywords": [
+    "verification",
+    "security",
+    "sre",
+    "devops",
+    "hooks"
+  ],
+  "skills": "./skills/"
+}

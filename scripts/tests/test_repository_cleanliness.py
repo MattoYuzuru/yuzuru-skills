@@ -51,8 +51,8 @@ class RepositoryCleanlinessTests(unittest.TestCase):
             before = snapshot(fixture)
             commands = [
                 ["list"],
-                ["plugin", "inspect", "sde-agent"],
-                ["plugin", "install", "sde-agent", "--agent", "claude", "--dry-run"],
+                ["plugin", "inspect", "harness-engineering"],
+                ["plugin", "install", "harness-engineering", "--agent", "claude", "--dry-run"],
                 ["marketplace", "add", "--agent", "codex", "--dry-run"],
                 ["validate", "--strict"],
                 ["doctor", "--json"],
