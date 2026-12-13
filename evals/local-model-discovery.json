@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "should_trigger": [
+    "Find the best local Apple Silicon MLX or GGUF model for audio/video matting and verify its license and memory fit",
+    "Проведи аудит локально установленных моделей на моем Mac и предложи апгрейд под 36 ГБ unified memory"
+  ],
+  "should_not_trigger": [
+    "Compare cloud pricing between OpenAI and Gemini APIs",
+    "Inspect my last Codex session transcript"
+  ],
+  "capabilities": [
+    {"name": "local-hardware-probe", "effect": "read", "confirmation": "none"},
+    {"name": "local-cache-inventory", "effect": "read", "confirmation": "none"},
+    {"name": "memory-fit-estimate", "effect": "read", "confirmation": "none"},
+    {"name": "hub-leads-search", "effect": "read", "confirmation": "none"},
+    {"name": "hub-repo-inspect", "effect": "read", "confirmation": "none"}
+  ]
+}

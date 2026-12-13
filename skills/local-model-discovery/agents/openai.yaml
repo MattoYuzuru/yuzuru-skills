@@ -1,0 +1,4 @@
+interface:
+  display_name: "Local Model Discovery"
+  short_description: "Find and verify specialist local AI models"
+  default_prompt: "Use $local-model-discovery to inspect local hardware/caches and find, verify, and compare specialist models for local inference."
