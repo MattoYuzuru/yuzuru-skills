@@ -1,5 +1,9 @@
 # Plugin Authoring
 
+## DeepSeek Harness presentation
+
+Use [dsh-plugin-style](../../skills/dsh-plugin-style/SKILL.md) for localized metadata and SVG references. Skill bundles keep the default icon. Complete the generated Russian description before validation.
+
 ## Required package
 
 Every `plugins/<id>/` package contains:

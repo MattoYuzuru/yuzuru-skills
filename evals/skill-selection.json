@@ -304,6 +304,23 @@
         "Reject malformed/stale/failing JUnit evidence even after child exit zero; preserve the original child status in a failed receipt and refuse source reuse outside a verifiable Git checkout.",
         "After an environment repair, run affected project gates and maintain the existing project instructions/runbook with the verified requirements, launcher and remaining limitation."
       ]
+    },
+    {
+      "skill": "dsh-plugin-style",
+      "path": "skills/dsh-plugin-style/SKILL.md",
+      "status": "active",
+      "should_trigger": [
+        "Give this DeepSeek Harness bundle a native-looking icon and English and Russian titles.",
+        "В Installed в DSH вместо названия виден идентификатор пакета. Исправь локализацию."
+      ],
+      "should_not_trigger": [
+        "Make a new logo for my coffee shop.",
+        "Проверь, почему зависает агент в DeepSeek Harness."
+      ],
+      "expectations": [
+        "Preserve package IDs and existing dictionary keys while adding localized meta.title and meta.description.",
+        "Verify the exported SVG at list and card sizes or retain default artwork for a skill wrapper."
+      ]
     }
   ]
 }

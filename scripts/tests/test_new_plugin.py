@@ -79,7 +79,8 @@ class NewPluginTests(unittest.TestCase):
                                      "--plugins-dir", directory, "--dry-run"], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             planned = json.loads(result.stdout)["would_create"]
-            self.assertEqual(len(planned), 7)
+            self.assertEqual(len(planned), 9)
+            self.assertTrue(any(p.endswith("locale/ru.json") for p in planned))
             self.assertTrue(any(p.endswith("cordis.patch.yml") for p in planned))
 
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DSH Plugin Style"
+  short_description: "Design DSH icons and bilingual plugin metadata"
+  default_prompt: "Use $dsh-plugin-style to design and verify a DeepSeek Harness plugin icon and English and Russian display metadata."

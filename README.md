@@ -74,6 +74,7 @@ Each package under `plugins/<id>/` has one logical identity, thin host manifests
 | Skill | Purpose |
 |---|---|
 | `central-university-lms` | Headless LMS inspection and safe homework/status/review workflows. |
+| [`dsh-plugin-style`](skills/dsh-plugin-style/SKILL.md) | DeepSeek Harness SVG icons, localized display names and package metadata. |
 | `github-workflow` | GitHub repositories, issues, pull requests, Projects, and Actions via `git`, `github` MCP, or `gh` CLI. |
 | `gitlab-workflow` | GitLab repositories, merge requests, discussions, pipelines, and fork delivery. |
 | `google-ai-search` | Token-efficient public research with Google Search grounding. |

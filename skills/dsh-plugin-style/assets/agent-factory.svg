@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="Agent Factory">
+  <defs>
+    <linearGradient id="af-ice" x1="-5" y1="-5" x2="4" y2="5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#54ECE7"/>
+      <stop offset="1" stop-color="#40A5FE"/>
+    </linearGradient>
+    <linearGradient id="af-blue" x1="-4" y1="-6" x2="4" y2="5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#75BCFF"/>
+      <stop offset="1" stop-color="#5269E1"/>
+    </linearGradient>
+    <linearGradient id="af-indigo" x1="-4" y1="-6" x2="3" y2="5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#658EFF"/>
+      <stop offset="1" stop-color="#354CDB"/>
+    </linearGradient>
+    <g id="af-block">
+      <path d="M-.72-5.48Q0-5.88 .72-5.48L4.48-3.39Q5.15-3.02 5.15-2.21V2.21Q5.15 3.02 4.48 3.39L.72 5.48Q0 5.88-.72 5.48L-4.48 3.39Q-5.15 3.02-5.15 2.21V-2.21Q-5.15-3.02-4.48-3.39Z"/>
+      <path d="M-.72-5.48Q0-5.88 .72-5.48L4.48-3.39Q4.87-3.16 5-2.84L0 0-5-2.84Q-4.87-3.16-4.48-3.39Z" fill="#FFF" opacity=".23"/>
+      <path d="M0 0 5-2.84Q5.15-2.6 5.15-2.21V2.21Q5.15 3.02 4.48 3.39L.72 5.48Q.36 5.68 0 5.68Z" fill="#1834B8" opacity=".22"/>
+    </g>
+  </defs>
+  <g transform="translate(18 11.4)" fill="url(#af-ice)"><use href="#af-block"/></g>
+  <g transform="translate(12 21.9)" fill="url(#af-blue)"><use href="#af-block"/></g>
+  <g transform="translate(24 21.9)" fill="url(#af-indigo)"><use href="#af-block"/></g>
+</svg>

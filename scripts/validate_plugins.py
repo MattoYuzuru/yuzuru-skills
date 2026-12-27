@@ -170,6 +170,28 @@ def validate_hooks(plugin: Path, result: Result) -> None:
                     result.errors.append(f"hooks/hooks.json {event} timeout must be 1..120")
 
 
+def presentation_errors(root: Path, manifest: dict) -> list[str]:
+    errors = []
+    exports = manifest.get("exports")
+    for key in ("./package.json", "./locale/*.json"):
+        if not isinstance(exports, dict) or exports.get(key) != key:
+            errors.append(f"{root.name} must export {key}")
+    for lang in ("en", "ru"):
+        path = root / "locale" / f"{lang}.json"
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            meta = raw.get("meta") if isinstance(raw, dict) else None
+        except (OSError, ValueError):
+            meta = None
+        for field in ("title", "description"):
+            value = meta.get(field) if isinstance(meta, dict) else None
+            if not isinstance(value, str) or not value.strip() or value == manifest.get("name"):
+                errors.append(f"{root.name}/locale/{lang}.json needs meta.{field}")
+            elif field == "description" and not re.search("[А-Яа-яЁё]" if lang == "ru" else "[A-Za-z]", value):
+                errors.append(f"{root.name} needs a {lang} description")
+    return errors
+
+
 def validate_dsh_bundle(plugin: Path, expected_version: str, result: Result) -> None:
     manifest_path = plugin / "package.json"
     patch_path = plugin / "cordis.patch.yml"
@@ -179,6 +201,7 @@ def validate_dsh_bundle(plugin: Path, expected_version: str, result: Result) -> 
     manifest = load_json(manifest_path, result)
     if not isinstance(manifest, dict):
         return
+    result.errors.extend(presentation_errors(plugin, manifest))
     expected_name = f"yuzuru-{plugin.name}"
     if manifest.get("name") != expected_name:
         result.errors.append(f"package.json name must equal {expected_name}")
@@ -221,6 +244,7 @@ def validate_standalone_dsh_bundle() -> list[str]:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         return [f"standalone DSH package.json is invalid: {exc}"]
+    errors.extend(presentation_errors(manifest_path.parent, manifest))
     if manifest.get("name") != "yuzuru-standalone-skills":
         errors.append("standalone DSH package name must equal yuzuru-standalone-skills")
     if manifest.get("private") is not True or "scripts" in manifest:

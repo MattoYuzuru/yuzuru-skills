@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "should_trigger": [
+    "Give this DeepSeek Harness bundle a native-looking icon and English and Russian titles.",
+    "В Installed в DSH вместо названия виден идентификатор пакета. Исправь локализацию."
+  ],
+  "should_not_trigger": [
+    "Make a new logo for my coffee shop.",
+    "Проверь, почему зависает агент в DeepSeek Harness."
+  ],
+  "capabilities": [
+    {"name":"inspect-presentation","effect":"read","confirmation":"none"},
+    {"name":"edit-plugin-assets","effect":"write","confirmation":"explicit"}
+  ]
+}

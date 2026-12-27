@@ -43,6 +43,8 @@ def main() -> int:
         plugin / ".codex-plugin" / "plugin.json",
         plugin / ".claude-plugin" / "plugin.json",
         plugin / "package.json",
+        plugin / "locale" / "en.json",
+        plugin / "locale" / "ru.json",
         plugin / "cordis.patch.yml",
         skill / "SKILL.md",
         plugin / "README.md",
@@ -79,8 +81,12 @@ def main() -> int:
     write_json(plugin / "package.json", {
         "name": f"yuzuru-{args.name}", "version": "0.1.0", "private": True,
         "description": f"DeepSeek Harness skill bundle for {args.name}.",
+        "exports": {"./package.json": "./package.json", "./locale/*.json": "./locale/*.json"},
         "dsh": {"bundle": {"patch": "./cordis.patch.yml"}},
     })
+    title = args.name.replace("-", " ").title()
+    for lang, description in (("en", args.description), ("ru", "")):
+        write_json(plugin / "locale" / f"{lang}.json", {"meta": {"title": title, "description": description}})
     (plugin / "cordis.patch.yml").write_text(
         f"- insert:\n    - id: yuzuru-skill-filesystem-{args.name}\n"
         "      name: '@deepseek-ai/dsh-skill-filesystem'\n"

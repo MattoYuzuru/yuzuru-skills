@@ -3,6 +3,10 @@
   "version": "0.2.0",
   "private": true,
   "description": "DeepSeek Harness bundle for the Yuzuru verify-and-ops plugin skills.",
+  "exports": {
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
